@@ -1,0 +1,107 @@
+/* 设置 */
+
+.url-input {
+  height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 18rpx;
+  background: var(--surface-2);
+  border: 1rpx solid var(--border);
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.hint {
+  font-size: 21rpx;
+  color: var(--text-3);
+  line-height: 1.7;
+  margin-top: 16rpx;
+  white-space: pre-wrap;
+}
+
+.test-msg {
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 14rpx;
+  line-height: 1.5;
+}
+
+.test-msg.ok {
+  color: #9fe6b5;
+  background: rgba(48, 209, 88, 0.1);
+}
+
+.test-msg.bad {
+  color: #ffb3ad;
+  background: rgba(255, 69, 58, 0.1);
+}
+
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.op {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 18rpx;
+  background: var(--surface-2);
+  border: 1rpx solid var(--border);
+  color: var(--text-2);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.op:active {
+  opacity: 0.6;
+}
+
+.op--primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.op--danger {
+  color: var(--up);
+  border-color: rgba(255, 69, 58, 0.3);
+  background: rgba(255, 69, 58, 0.08);
+}
+
+.reset {
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--border);
+  font-size: 26rpx;
+}
+
+.kv:last-child {
+  border-bottom: none;
+}
+
+.k {
+  color: var(--text-2);
+}
+
+.v {
+  color: var(--text);
+}
+
+.about {
+  font-size: 23rpx;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-top: 6rpx;
+}

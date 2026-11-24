@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>游龙 Agent · 手机扫码访问</title>
+<script src="qrcode.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #0b0e14; color: #c9d1d9; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+  .card { background: #12161f; border: 1px solid #232a36; border-radius: 16px; padding: 32px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  h1 { font-size: 22px; color: #f0f6fc; margin-bottom: 4px; }
+  h1 span { background: linear-gradient(90deg, #60a5fa, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { font-size: 13px; color: #7d8590; margin-bottom: 20px; }
+  .qr-wrap { background: #fff; border-radius: 12px; padding: 12px; display: inline-block; margin-bottom: 16px; }
+  #qrcode { width: 240px; height: 240px; display: block; border-radius: 6px; }
+  .url { font-size: 15px; color: #60a5fa; font-weight: 700; word-break: break-all; margin-bottom: 16px; }
+  .step { text-align: left; background: #1a202c; border: 1px solid #232a36; border-radius: 10px; padding: 16px 18px; font-size: 13px; line-height: 1.9; color: #c9d1d9; }
+  .step b { color: #f0f6fc; }
+  .warn { margin-top: 14px; font-size: 12px; color: #f59e0b; text-align: left; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>游龙<span>Agent</span> · 股票 AI 助手</h1>
+  <div class="sub">手机扫码 · 公网访问 · 登录后使用</div>
+  <div class="qr-wrap"><div id="qrcode"></div></div>
+  <div class="url" id="urlText">--</div>
+  <div class="step">
+    <b>使用步骤：</b><br>
+    1. 手机可用 <b>任意网络</b>（4G / 5G / Wi-Fi）打开；<br>
+    2. 用手机相机 / 微信「扫一扫」扫描上方二维码；<br>
+    3. 打开页面后使用<b>管理员分配的账号</b>登录；<br>
+    4. 即可在手机上查看行情、AI 助手、数据中心等全部功能。
+  </div>
+  <div class="warn">⚠ 提示：本页面由本机公网隧道提供（cloudflared 快速隧道）。隧道地址在电脑重启 / 隧道重建后会变化，若打不开请重新生成二维码。出于安全考虑，本页不展示任何账号与密码。</div>
+</div>
+<script>
+(function () {
+  // 只使用当前访问地址生成二维码，避免把某个历史的临时隧道地址写死在页面里
+  var url = location.origin;
+  document.getElementById("urlText").textContent = url;
+  if (window.QRCode) {
+    new QRCode(document.getElementById("qrcode"), { text: url, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+  }
+})();
+</script>
+</body>
+</html>

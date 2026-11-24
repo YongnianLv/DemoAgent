@@ -1,0 +1,77 @@
+/* 登录 */
+
+.login {
+  min-height: 100vh;
+  padding: 120rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 72rpx;
+}
+
+.brand-logo {
+  width: 128rpx;
+  height: 128rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 34rpx;
+  background: linear-gradient(135deg, #4c8dff, #a78bfa 60%, #ff6b9d);
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 40rpx;
+  font-weight: 750;
+  letter-spacing: -0.5rpx;
+}
+
+.brand-desc {
+  font-size: 23rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+
+.field {
+  margin-bottom: 24rpx;
+}
+
+.field-label {
+  font-size: 23rpx;
+  color: var(--text-3);
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.field-input {
+  height: 92rpx;
+  padding: 0 26rpx;
+  border-radius: 20rpx;
+  background: var(--surface-2);
+  border: 1rpx solid var(--border);
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.err {
+  font-size: 24rpx;
+  color: var(--up);
+  margin: 4rpx 0 16rpx;
+}
+
+.login-btn {
+  margin-top: 20rpx;
+}
+
+.login-foot {
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--text-3);
+  margin-top: 36rpx;
+}

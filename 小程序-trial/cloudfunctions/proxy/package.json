@@ -1,0 +1,7 @@
+{
+  "name": "proxy",
+  "version": "1.0.0",
+  "description": "游龙 Agent 小程序请求中转：替小程序访问后端（绕过 request 域名白名单）",
+  "main": "index.js",
+  "dependencies": {}
+}

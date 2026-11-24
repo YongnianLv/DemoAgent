@@ -1,0 +1,40 @@
+# 依赖与数据
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/
+.env
+logs/
+
+# 会话 / 运行时密钥
+data/.secret_key
+data/scheduler.lock
+
+# 打包与构建产物
+dist/
+build/
+release/
+*.spec.bak
+*.zip
+*.exe
+*.toc
+
+# 历史残留与导出产物（统一收纳到 artifacts/，不再散落在仓库根目录）
+artifacts/
+_tmp_*.html
+_*.txt
+_*.log
+
+# 根目录调试 / 回测导出产物（历史遗留，避免入库）
+# 注意：version_info.txt 是 PyInstaller 的 exe 版本资源，构建必需，必须保留跟踪。
+dashboard_*.html
+resonance_*.csv
+resonance_*.json
+resonance_*.png
+backtest_*.txt
+test_*.txt
+chart_log.txt
+优化验收报告.html
+*.bak
+*.bak-*

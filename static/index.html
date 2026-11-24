@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark light">
+<title>游龙 Agent · 股票 AI 助手</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon-192.png" type="image/png">
+<meta name="theme-color" content="#0b0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- black-translucent：内容延伸到状态栏下方，得到真正的全屏沉浸感（深色主题下状态栏为白字） -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="游龙Agent">
+<!-- iOS 桌面图标：多尺寸，iOS 会自行加圆角遮罩 -->
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon-180.png">
+<!-- iOS 启动画面：iOS 不会自动从 manifest 生成，必须逐尺寸提供，否则开屏闪白 -->
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+<!-- 横屏启动画面（orientation: landscape）：iOS 横屏时按此匹配，避免拉伸竖屏图 -->
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2796x1290.png" media="(device-width: 932px) and (device-height: 430px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2556x1179.png" media="(device-width: 852px) and (device-height: 393px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2778x1284.png" media="(device-width: 926px) and (device-height: 428px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2532x1170.png" media="(device-width: 844px) and (device-height: 390px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2436x1125.png" media="(device-width: 812px) and (device-height: 375px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2688x1242.png" media="(device-width: 896px) and (device-height: 414px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1792x828.png" media="(device-width: 896px) and (device-height: 414px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1334x750.png" media="(device-width: 667px) and (device-height: 375px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2208x1242.png" media="(device-width: 736px) and (device-height: 414px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2732x2048.png" media="(device-width: 1366px) and (device-height: 1024px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2388x1668.png" media="(device-width: 1194px) and (device-height: 834px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2360x1640.png" media="(device-width: 1180px) and (device-height: 820px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2266x1488.png" media="(device-width: 1133px) and (device-height: 744px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2160x1620.png" media="(device-width: 1080px) and (device-height: 810px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2048x1536.png" media="(device-width: 1024px) and (device-height: 768px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+<!-- 主题早置：在 <body> 渲染前定好 data-theme 与 theme-color，避免闪一下错误配色 -->
+<script>try{var _t=localStorage.getItem('zt-theme');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content='#f3f5f9';}}catch(e){}</script>
+<!-- ECharts 本地化：离线可用 + 国内首屏更快；CDN 仅作兜底 -->
+<script src="/static/echarts.min.js"></script>
+<script>window.echarts||document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"><\/script>');</script>
+<style>
+:root {
+  --bg: #0b0e14; --bg2: #12161f; --bg3: #1a202c;
+  --border: #232a36; --border2: #2d3648;
+  --text: #c9d1d9; --text2: #7d8590; --text3: #f0f6fc;
+  --up: #f43f5e; --up-bg: rgba(244,63,94,.12);
+  --down: #10b981; --down-bg: rgba(16,185,129,.12);
+  --accent: #3b82f6; --accent2: #60a5fa;
+  --violet: #8b5cf6; --gold: #f59e0b;
+  --shadow: 0 8px 24px rgba(0,0,0,.35);
+  --radius: 10px;
+  --sidebar-bg: linear-gradient(180deg, #10141d 0%, #0c0f16 100%);
+  --topbar-bg: rgba(18,22,31,.85);
+  --row-hover: rgba(59,130,246,.06);
+  --table-head-bg: var(--bg3);
+  /* 冻结列专用底色（预置纯色，避免 color-mix 每次重绘重算） */
+  --pin-even-bg: #161b25;
+  --pin-hover-bg: #141c2c;
+  --brand-grad: linear-gradient(90deg, var(--accent2), var(--violet));
+  --nav-active-bg: linear-gradient(90deg, rgba(59,130,246,.18), rgba(139,92,246,.10));
+}
+/* ===== 亮色主题 ===== */
+[data-theme="light"] {
+  --bg: #f3f5f9; --bg2: #ffffff; --bg3: #eef1f6;
+  --border: #e2e6ee; --border2: #d3d9e3;
+  --text: #3c4351; --text2: #8a93a2; --text3: #1a2332;
+  --up: #e11d48; --up-bg: rgba(225,29,72,.08);
+  --down: #059669; --down-bg: rgba(5,150,105,.08);
+  --accent: #2563eb; --accent2: #3b82f6;
+  --violet: #7c3aed; --gold: #d97706;
+  --shadow: 0 6px 18px rgba(26,35,50,.08);
+  --sidebar-bg: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+  --topbar-bg: rgba(255,255,255,.9);
+  --row-hover: rgba(37,99,235,.05);
+  --table-head-bg: #f5f7fa;
+  --pin-even-bg: #f7f9fb;
+  --pin-hover-bg: #f4f7fe;
+  --brand-grad: linear-gradient(90deg, #2563eb, #7c3aed);
+  --nav-active-bg: linear-gradient(90deg, rgba(37,99,235,.10), rgba(124,58,237,.06));
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); font-size: 13px;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 刻意不用 100dvh：移动端地址栏收起/展开会改变 dvh，导致整体布局高度变化，
+   既产生视觉抖动，又会连锁触发 .content 的 ResizeObserver → 滚动中重绘图表。 */
+.layout { display: flex; min-height: 100vh; }
+/* ===== 侧边栏 ===== */
+/* --pwa-safearea-- 基础层安全区（全屏 standalone 下刘海 / 手势区让位） */
+.sidebar {
+  width: 208px; background: var(--sidebar-bg);
+  border-right: 1px solid var(--border); display: flex; flex-direction: column;
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+.brand { padding: 20px 18px 16px; border-bottom: 1px solid var(--border); }
+.brand .logo { font-size: 18px; font-weight: 800; letter-spacing: .5px; color: var(--text3); }
+.brand .logo span { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .sub { font-size: 11px; color: var(--text2); margin-top: 5px; letter-spacing: .3px; }
+.nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+.nav-item {
+  display: flex; align-items: center; gap: 11px; padding: 11px 13px;
+  border-radius: 8px; cursor: pointer; color: var(--text); margin-bottom: 3px;
+  transition: all .18s; font-size: 13px; border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text3); }
+.nav-item.active {
+  background: var(--nav-active-bg);
+  border-color: rgba(59,130,246,.35); color: var(--accent2); font-weight: 600;
+}
+.nav-item .icon { width: 20px; height: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.nav-item .icon svg { width: 17px; height: 17px; display: block; }
+.nav-item.active .icon svg { stroke-width: 2.1; }
+.sidebar .foot { padding: 13px 18px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text2); }
+/* ===== 设置页 ===== */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 12px; }
+.form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text2); }
+.form-grid label.span2 { grid-column: 1 / -1; }
+.form-grid input, .form-row input, .form-row select, .form-grid textarea {
+  background: var(--bg2); border: 1px solid var(--border); color: var(--text3);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; outline: none;
+}
+.form-grid textarea { font-family: inherit; resize: vertical; line-height: 1.6; }
+.form-grid input:focus, .form-row input:focus, .form-row select:focus, .form-grid textarea:focus { border-color: var(--accent); }
+.form-grid .hint { font-size: 11px; color: var(--text2); opacity: .75; line-height: 1.4; }
+.form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.settings-wrap { max-width: 980px; }
+.kk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kk-item { padding: 14px 12px; background: var(--bg2); border-radius: 8px; border: 1px solid var(--border); }
+.kk-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+.kk-value { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+.kk-unit { font-size: 13px; color: var(--text2); margin-left: 2px; }
+.ff-axis { font-size: 11px; color: var(--text2); }
+/* ===== 主区域 ===== */
+.main { flex: 1; margin-left: 208px; min-width: 0; display: flex; flex-direction: column; }
+.page { display: none; flex: 1; flex-direction: column; min-height: 0; animation: fadeIn .25s ease; }
+.page.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.topbar {
+  background: var(--topbar-bg); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(13px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) 13px calc(22px + env(safe-area-inset-left));
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 40;
+}
+.topbar h2 { font-size: 15px; color: var(--text3); font-weight: 700; letter-spacing: .3px; }
+.topbar .spacer { flex: 1; }
+.btn {
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--text);
+  padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12px;
+  transition: all .18s; font-weight: 500;
+  /* 保留浏览器缩放（无障碍），但去掉 300ms 双击缩放延迟：
+     行情页高频连点排序按钮时容易误触发整页缩放。 */
+  touch-action: manipulation;
+}
+.btn:hover { background: #222a39; border-color: var(--accent); color: var(--text3); transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(90deg, var(--accent), #2563eb); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(59,130,246,.3); }
+.btn.primary:hover { box-shadow: 0 6px 20px rgba(59,130,246,.45); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.chip {
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--text2);
+  padding: 4px 12px; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all .15s;
+}
+.chip:hover { color: var(--text3); border-color: var(--accent); transform: translateY(-1px); }
+/* 分段控件（seg-btn 组） */
+.seg { display: inline-flex; background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; padding: 2px; gap: 2px; }
+.ff-sug { display: flex; align-items: center; padding: 8px 12px; cursor: pointer; font-size: 13px; color: var(--text3); }
+.ff-sug:hover, .ff-sug.active { background: var(--bg3); color: var(--text1); }
+.ff-sug-head { padding: 6px 12px; font-size: 11px; color: var(--text2); background: var(--bg3); border-bottom: 1px solid var(--border); }
+.ff-sug .cat { margin-left: auto; margin-right: 10px; font-size: 11px; color: var(--text2); background: var(--bg3); border: 1px solid var(--border2); border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+.ff-sug .code { color: var(--text2); font-size: 12px; margin-left: 10px; }
+.ff-sug .hl { color: var(--accent2, #60a5fa); font-weight: 600; }
+.ff-sug .flow { margin-left: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ff-hot-item { display: inline-flex; align-items: center; gap: 8px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 18px; padding: 5px 12px; font-size: 12px; cursor: pointer; color: var(--text3); transition: all .15s; }
+.ff-hot-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ff-hot-item .flow { font-weight: 700; }
+.hl-super { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: 700; }
+.hl-super.pos { background: rgba(244,63,94,.16); color: var(--up); }
+.hl-super.neg { background: rgba(0,185,107,.16); color: var(--down); }
+.seg-btn { background: transparent; border: 0; color: var(--text2); padding: 5px 12px; font-size: 12px; border-radius: 6px; cursor: pointer; transition: all .15s; font-weight: 500; }
+.seg-btn:hover { color: var(--text3); }
+.seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(59,130,246,.35); }
+/* ===== 内容区 ===== */
+.content { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+  padding: 18px calc(22px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left)); }
+.card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.card h3 { font-size: 13px; color: var(--text3); margin-bottom: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: linear-gradient(180deg, var(--accent2), var(--violet)); }
+.card .desc { color: var(--text2); font-size: 12px; margin-bottom: 10px; }
+/* 每日行情总结 Markdown 渲染 */
+.markdown-body { line-height: 1.9; font-size: 13.5px; color: var(--text); word-break: break-word; }
+.markdown-body h1 { font-size: 20px; margin: 6px 0 12px; color: var(--text3);
+  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.markdown-body h2 { font-size: 16px; margin: 18px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); color: var(--text3); }
+.markdown-body h3 { font-size: 14.5px; margin: 14px 0 6px; color: var(--text3); }
+.markdown-body p { margin: 6px 0; }
+.markdown-body blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--gold);
+  background: var(--up-bg); border-radius: 0 6px 6px 0; color: var(--text2); font-size: 12.5px; }
+.markdown-body ul, .markdown-body ol { margin: 6px 0; padding-left: 22px; }
+.markdown-body li { margin: 4px 0; }
+.markdown-body hr { border: none; border-top: 1px dashed var(--border2); margin: 16px 0; }
+.markdown-body strong { color: var(--text3); }
+.markdown-body code { background: var(--bg3); border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+.markdown-body .up { color: var(--up); font-weight: 600; }
+.markdown-body .down { color: var(--down); font-weight: 600; }
+
+/* ===== 主线情绪复盘（市场概览） ===== */
+:root {
+  --rv-red-soft: rgba(244,63,94,.10); --rv-green-soft: rgba(16,185,129,.10);
+  --rv-warn-soft: rgba(245,158,11,.10); --rv-blue-soft: rgba(59,130,246,.10);
+  --rv-purple-soft: rgba(139,92,246,.10);
+}
+[data-theme="light"] body {
+  --rv-red-soft: #fff0f0; --rv-green-soft: #eefaf0;
+  --rv-warn-soft: #fff4e6; --rv-blue-soft: #eef4ff;
+  --rv-purple-soft: #f3f0ff;
+}
+.rv-hero{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:6px;}
+.rv-hero h1{font-size:24px;font-weight:800;letter-spacing:.5px;color:var(--text3);}
+.rv-hero .sub{color:var(--text2);font-size:12.5px;margin-top:4px;}
+.rv-hero .meta{text-align:right;font-size:12px;color:var(--text2);line-height:1.7;}
+.rv-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;}
+.rv-tag-r{background:var(--rv-red-soft);color:var(--up);}
+.rv-tag-g{background:var(--rv-green-soft);color:var(--down);}
+.rv-tag-b{background:var(--rv-blue-soft);color:var(--accent2);}
+.rv-tag-w{background:var(--rv-warn-soft);color:var(--gold);}
+.rv-disclaimer{margin:10px 0 16px;background:var(--rv-warn-soft);border:1px solid var(--border2);border-radius:10px;padding:8px 14px;font-size:12px;color:var(--text2);}
+.rv-sec{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.rv-sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.rv-sec-h h2{font-size:16px;font-weight:700;color:var(--text3);}
+.rv-sec-h h2 .idx{display:inline-block;width:24px;height:24px;background:var(--text3);color:var(--bg);border-radius:7px;text-align:center;line-height:24px;font-size:12.5px;margin-right:8px;}
+.rv-sec-h .hint{font-size:11.5px;color:var(--text2);}
+.rv-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.rv-kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;}
+.rv-kpi .name{font-size:12px;color:var(--text2);}
+.rv-kpi .val{font-size:20px;font-weight:800;margin-top:3px;color:var(--text3);}
+.rv-kpi .chg{font-size:12px;margin-top:2px;font-weight:600;}
+.rv-kpi .extra{font-size:10.5px;color:var(--text2);margin-top:2px;}
+.rv-kpi.hl{border-color:var(--accent);background:var(--rv-blue-soft);}
+.rv-stat-bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border2);font-size:12.5px;color:var(--text2);}
+.rv-stat-bar b{color:var(--text3);font-size:14px;}
+.rv-gauge-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+.rv-gauge-box{position:relative;width:180px;height:180px;flex-shrink:0;}
+.rv-gauge-box .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.rv-gauge-box .score{font-size:38px;font-weight:800;color:var(--text3);}
+.rv-gauge-box .lvl{font-size:12px;color:var(--text2);}
+.rv-emotion-cards{flex:1;min-width:280px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+.rv-ec{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg2);}
+.rv-ec .k{font-size:11px;color:var(--text2);}
+.rv-ec .v{font-size:19px;font-weight:800;margin-top:2px;color:var(--text3);}
+.rv-ec .s{font-size:11px;color:var(--text2);margin-top:1px;}
+.rv-verdict{margin-top:12px;background:var(--rv-warn-soft);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-size:12.8px;color:var(--text2);line-height:1.8;}
+.rv-verdict b{color:var(--gold);}
+.rv-ladder{display:flex;flex-direction:column;gap:8px;}
+.rv-ladder-row{display:flex;align-items:stretch;gap:10px;}
+.rv-ladder-badge{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;color:#fff;font-weight:800;font-size:14px;padding:6px 0;}
+.rv-ladder-badge small{font-weight:600;font-size:10px;opacity:.85;}
+.rv-b5{background:linear-gradient(135deg,#f03e3e,#e03131);}
+.rv-b4{background:linear-gradient(135deg,#f76707,#e8590c);}
+.rv-b3{background:linear-gradient(135deg,#faa057,#f08c00);}
+.rv-b2{background:linear-gradient(135deg,#4dabf7,#2f6bff);}
+.rv-b1{background:linear-gradient(135deg,#8aa0bd,#64748b);}
+.rv-ladder-body{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-content:center;}
+.rv-stock{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:6px 11px;font-size:12.5px;color:var(--text);}
+.rv-stock .nm{font-weight:700;color:var(--text3);}
+.rv-stock .th{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:10px;background:var(--rv-blue-soft);color:var(--accent2);}
+.rv-stock .tip{display:block;font-size:10.5px;color:var(--text2);margin-top:2px;}
+.rv-ladder-note{margin-top:10px;font-size:12px;color:var(--text2);background:var(--bg2);border:1px dashed var(--border2);border-radius:8px;padding:8px 12px;}
+.rv-bars-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:760px){.rv-bars-grid{grid-template-columns:1fr;}}
+.rv-bar-group h3{font-size:13px;margin-bottom:8px;color:var(--text2);}
+.rv-bar{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.rv-bar .nm{flex:0 0 88px;text-align:right;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rv-bar .track{flex:1;height:16px;background:var(--bg3);border-radius:4px;position:relative;overflow:hidden;}
+.rv-bar .fill{height:100%;border-radius:4px;}
+.rv-bar .val{flex:0 0 62px;font-size:12px;font-weight:700;}
+.rv-flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:760px){.rv-flow-grid{grid-template-columns:1fr;}}
+.rv-flow-item{border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:var(--bg2);}
+.rv-flow-item .f-name{font-size:13.5px;font-weight:700;color:var(--text3);}
+.rv-flow-item .f-sub{font-size:11px;color:var(--text2);}
+.rv-flow-item .f-val{font-size:16px;font-weight:800;}
+.rv-callout{margin-top:12px;border-left:4px solid var(--gold);background:var(--rv-warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:12.5px;color:var(--text2);}
+.rv-ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+.rv-ml{border-radius:14px;padding:14px 16px;border:1px solid var(--border);background:var(--bg2);}
+.rv-ml .h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:8px;color:var(--text3);}
+.rv-ml .score-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;}
+.rv-ml ul{list-style:none;margin-top:6px;}
+.rv-ml li{font-size:12.3px;color:var(--text2);padding:3px 0 3px 16px;position:relative;line-height:1.6;}
+.rv-ml li::before{content:"›";position:absolute;left:4px;color:var(--text2);font-weight:700;}
+.rv-ml .ev{font-weight:700;color:var(--text);}
+.rv-ml-true{border-color:var(--accent);}
+.rv-ml-true .h{color:var(--accent2);}
+.rv-ml-trap{background:var(--rv-warn-soft);border-color:var(--border2);}
+.rv-ml-trap .h{color:var(--gold);}
+.rv-warn-list{display:grid;gap:10px;}
+.rv-wl{display:flex;gap:12px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--bg2);}
+.rv-wl .lv{flex-shrink:0;width:50px;height:50px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.rv-wl .lv b{font-size:16px;}
+.rv-lv-hi{background:linear-gradient(135deg,#f03e3e,#c92a2a);}
+.rv-lv-md{background:linear-gradient(135deg,#f76707,#e8590c);}
+.rv-lv-lo{background:linear-gradient(135deg,#faa057,#f08c00);}
+.rv-wl .t{font-size:13px;font-weight:700;color:var(--text3);}
+.rv-wl .d{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.6;}
+.rv-overnight{border-radius:14px;padding:18px 20px;background:linear-gradient(135deg,#132144 0%,#1c3a6e 100%);color:#e8eefc;}
+.rv-overnight h2{color:#fff;font-size:16px;margin-bottom:12px;}
+.rv-on-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.rv-on-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;}
+.rv-on-item .k{font-size:11.5px;color:#9fb3d9;letter-spacing:1px;}
+.rv-on-item .v{font-size:12.6px;margin-top:5px;color:#f2f6ff;line-height:1.7;}
+.rv-on-item .v b{color:#ffd43b;}
+.rv-foot{margin-top:16px;text-align:center;font-size:11px;color:var(--text2);line-height:1.8;}
+/* ===== 指数卡片 ===== */
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.idx-group { margin-bottom: 16px; }
+.idx-group-title { font-size: 12px; color: var(--text2); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; letter-spacing: 1px; }
+.idx-group-title .gdot { width: 6px; height: 6px; border-radius: 50%; }
+.idx-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 15px; cursor: default; transition: all .2s; position: relative; overflow: hidden;
+}
+.idx-card:hover { transform: translateY(-3px); border-color: var(--border2); box-shadow: var(--shadow); }
+.idx-card .k { font-size: 12px; color: var(--text2); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+.idx-card .v { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.idx-card .d { font-size: 12px; margin-top: 5px; font-weight: 600; }
+.idx-card .spark { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; opacity: .5; }
+.idx-card.up { border-top: 2px solid var(--up); }
+.idx-card.down { border-top: 2px solid var(--down); }
+.idx-card.flat { border-top: 2px solid var(--border2); }
+/* ===== 表格 ===== */
+.table-wrap { overflow: auto; border-radius: 8px; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; min-width: 1100px; }
+#menuBtn { display: none; position: fixed; top: calc(9px + env(safe-area-inset-top)); left: 10px; z-index: 70; width: 38px; height: 38px; border-radius: 10px; background: var(--bg3); border: 1px solid var(--border2); color: var(--text3); font-size: 17px; cursor: pointer; padding: 0; }
+#menuOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 55; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+body.drawer-open { overflow: hidden; }
+
+/* =====================================================================
+   移动端适配（≤820px）
+   —— 布局：抽屉导航改 transform 合成动画；表格改卡片式（复用同一份 DOM）
+   ===================================================================== */
+@media (max-width: 820px) {
+  body { font-size: 14px; }
+  .main { margin-left: 0; }
+
+  /* 抽屉导航 */
+  #menuBtn { display: flex; align-items: center; justify-content: center; }
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; width: 250px; z-index: 60;
+    transform: translateX(-100%); transition: transform .22s ease;
+    will-change: transform; box-shadow: 4px 0 24px rgba(0,0,0,.35);
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .sidebar.open { transform: none; }
+  .sidebar .brand { padding-left: 58px; }   /* 让开固定在左上角的 ☰，避免压住品牌字样 */
+  #menuOverlay.show { display: block; }
+
+  /* 顶栏：给 ☰ 让出位置，并避开刘海 / 状态栏 */
+  .topbar {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px 56px;
+    gap: 8px; row-gap: 8px;
+  }
+  .topbar h2 { font-size: 14px; }
+  .topbar input[type="text"], .topbar input[type="date"] { max-width: 100%; }
+
+  .content { padding: 12px 14px calc(16px + var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  .card { padding: 13px 14px; }
+  .settings-wrap { max-width: 100%; }
+
+  /* 触摸目标 ≥40px */
+  .btn:not(.small) { min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .chip, .seg-btn { min-height: 34px; display: inline-flex; align-items: center; }
+  .tab { min-height: 38px; display: inline-flex; align-items: center; }
+  .nav-item { padding: 13px; font-size: 14px; }
+  .seg { flex-wrap: wrap; }
+  .filter-bar { gap: 8px; padding: 10px 12px; }
+  .filter-bar input, .filter-bar select { flex: 1 1 120px; min-width: 0; }
+  .tabs { flex-wrap: wrap; }
+  .pager { flex-wrap: wrap; }
+
+  /* 表单控件统一切到 16px：避免 iOS 聚焦时自动放大页面 */
+  input, select, textarea { font-size: 16px !important; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid label.span2 { grid-column: auto; }
+  .kk-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* ---- 表格：保留行式（不再卡片化）----
+     手机上读密集表格的目标是「快速找到并纵向比较」，不是「一屏塞下所有列」，
+     所以：精简默认列（可在「列」面板勾选）＋ 冻结首列 ＋ 粘性表头。 */
+  .table-wrap { border-radius: 8px; }
+  /* 行数多的表在窄屏改成固定高度的独立滚动区：表头才能真正吸顶、上方筛选条不被滚走 */
+  .table-wrap.tbl-scroll {
+    /* 用 svh（小视口高度）而非 dvh：svh 在滚动过程中恒定，不会随地址栏显隐
+       反复改变滚动区高度（那是滚动抖动的主因之一）。 */
+    max-height: calc(100vh - 210px);
+    max-height: calc(100svh - 210px);
+    overflow: auto;
+    overscroll-behavior: contain;   /* 到边界不链式传给外层，消除"双层滚动"抖动 */
+    -webkit-overflow-scrolling: touch;
+    contain: layout paint;          /* 隔离重绘：滑表只影响表格自身 */
+  }
+  .table-wrap table { min-width: 0; }
+  .table-wrap thead th { padding: 7px 8px; font-size: 11.5px; background: var(--bg3); }
+  .table-wrap tbody td { padding: 6px 8px; font-size: 12.5px; }
+  /* 冻结首列（行标识：日期 / 代码 / 名称），横滑时始终保留参照；背景必须不透明 */
+  /* 冻结列：用 border-right 代替 box-shadow、用预置纯色代替 color-mix。
+     sticky 层每帧重绘，box-shadow 模糊 + color-mix 计算都会掉帧。 */
+  .table-wrap th[data-pin] { position: sticky; left: 0; z-index: 6; background: var(--bg3);
+    border-right: 1px solid var(--border2); }
+  .table-wrap td[data-pin] { position: sticky; left: 0; z-index: 1; background: var(--bg2);
+    border-right: 1px solid var(--border2); }
+  .table-wrap tbody tr:nth-child(even) td[data-pin] { background: var(--pin-even-bg, var(--bg2)); }
+  .table-wrap tbody tr:hover td[data-pin] { background: var(--pin-hover-bg, var(--bg2)); }
+  /* 用户关掉的列 */
+  .table-wrap [data-col-hidden] { display: none !important; }
+
+  /* 图表在小屏适当降高 */
+  #ffMainChart { height: 260px !important; }
+  #btChart { height: 200px !important; }
+  #ffBarChart { height: 220px !important; }
+
+  .chat-input { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .chat-input input { padding: 11px 13px; }
+  .msg { max-width: 94%; }
+}
+@media (max-width: 420px) {
+  .kk-grid { grid-template-columns: 1fr 1fr; }
+  .rv-kpi-grid { grid-template-columns: 1fr 1fr; }
+  .topbar h2 { font-size: 13px; }
+}
+thead th {
+  background: var(--bg3); color: var(--text2); font-weight: 600; padding: 10px 9px;
+  text-align: right; border-bottom: 1px solid var(--border); cursor: pointer;
+  user-select: none; white-space: nowrap; position: sticky; top: 0; z-index: 5;
+  font-size: 12px; letter-spacing: .3px;
+}
+thead th:first-child, thead th:nth-child(2), thead th:nth-child(3) { text-align: left; }
+thead th:hover { color: var(--text3); background: var(--bg3); }
+thead th.sort-asc::after { content: " ▲"; color: var(--accent2); font-size: 9px; }
+thead th.sort-desc::after { content: " ▼"; color: var(--accent2); font-size: 9px; }
+td { padding: 8px 9px; border-bottom: 1px solid #1c2230; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:first-child, td:nth-child(2), td:nth-child(3) { text-align: left; }
+tbody tr { transition: background .12s; }
+tbody tr:hover { background: var(--row-hover); }
+.code { color: var(--text2); font-size: 12px; }
+.name { color: var(--text3); font-weight: 600; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.neutral { color: var(--text); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.badge.up { background: var(--up-bg); color: var(--up); }
+.badge.down { background: var(--down-bg); color: var(--down); }
+.badge.flat { background: var(--bg3); color: var(--text2); }
+.row-hot { background: rgba(244,63,94,.05) !important; }
+/* 资金条 */
+.flow-cell { position: relative; display: inline-block; min-width: 90px; }
+.flow-bar { height: 4px; border-radius: 2px; margin-top: 4px; position: relative; background: var(--bg3); overflow: hidden; }
+.flow-bar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.empty { text-align: center; padding: 55px; color: var(--text2); }
+/* ===== 过滤器 ===== */
+.filter-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); }
+.filter-bar input, .filter-bar select {
+  background: var(--bg); border: 1px solid var(--border2); color: var(--text);
+  padding: 6px 10px; border-radius: 6px; font-size: 12px; outline: none; transition: border .15s;
+}
+.filter-bar input:focus, .filter-bar select:focus { border-color: var(--accent); }
+.filter-bar label { color: var(--text2); font-size: 12px; }
+/* 窄屏：筛选控件分两行排布，搜索框占满整行，状态文字移到下一行左侧。
+   旧布局在 390px 下「涨幅/资金」两个下拉 + 搜索框挤成两行且搜索框只剩一半宽度，
+   右侧「加载中…」还与之抢空间。 */
+@media (max-width: 560px) {
+  .filter-bar { gap: 8px; padding: 10px 12px; }
+  .filter-bar label { flex: 0 0 auto; }
+  .filter-bar select { flex: 1 1 0; min-width: 0; }
+  /* 搜索标签 + 输入框整体换行，输入框吃掉剩余宽度 */
+  .filter-bar input[type="text"] { flex: 1 1 100%; width: auto !important; min-width: 0; }
+  /* 状态指示独占一行，不与输入控件抢宽度 */
+  .filter-bar .spacer { display: none; }
+  .filter-bar .filter-status { flex: 1 1 100%; order: 9; font-size: 11.5px; color: var(--text2); }
+}
+.filter-bar .filter-status { color: var(--text2); font-size: 12px; white-space: nowrap; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10b981; margin-right: 5px; }
+.status-dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
+.status-dot.error { background: var(--up); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+/* ===== AI 对话 ===== */
+.chat-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.chat-list { flex: 1; overflow-y: auto; padding: 16px 4px; display: flex; flex-direction: column; gap: 14px; }
+.msg { display: flex; gap: 10px; max-width: 88%; }
+.msg .avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+  box-shadow: var(--shadow);
+}
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.msg.user .avatar { background: linear-gradient(135deg, var(--accent), var(--violet)); color: #fff; }
+.msg.ai .avatar { background: var(--bg3); border: 1px solid var(--border2); }
+.msg .bubble {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+  box-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+.msg.user .bubble { background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(124,58,237,.07)); border-color: rgba(59,130,246,.3); }
+.msg .meta { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+.msg.ai .meta { margin-left: 42px; }
+.msg.user .meta { text-align: right; }
+.chat-input { display: flex; gap: 10px; padding: 12px 0 4px; }
+.chat-input input {
+  flex: 1; background: var(--bg2); border: 1px solid var(--border2); color: var(--text);
+  padding: 12px 16px; border-radius: 10px; font-size: 13px; outline: none; transition: border .15s;
+}
+.chat-input input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+.quick-q { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 0 12px; }
+.typing::after { content: "▍"; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* ===== 监控 ===== */
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.tab {
+  padding: 6px 16px; border-radius: 8px; cursor: pointer; font-size: 12px;
+  background: var(--bg2); border: 1px solid var(--border); color: var(--text2); transition: all .15s;
+}
+.tab:hover { color: var(--text3); }
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.sig-type { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+        .sig-type.kline { background: rgba(59,130,246,.15); color: var(--accent2); }
+        .sig-type.volume { background: rgba(139,92,246,.15); color: #a78bfa; }
+        .sig-type.resonance { background: rgba(251,146,60,.15); color: #fbbf24; }
+        .sig-mark { display: inline-block; min-width: 24px; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; text-align: center; }
+        .sig-mark.buy { background: rgba(244,63,94,.15); color: #f43f5e; }
+        .sig-mark.sell { background: rgba(0,185,107,.15); color: #00b96b; }
+        .sig-mark.both { background: rgba(251,146,60,.18); color: #fbbf24; }
+.src-tag { display: inline-block; background: rgba(59,130,246,.12); color: var(--accent2); border-radius: 4px; padding: 1px 7px; font-size: 11px; margin-right: 4px; }
+/* ===== 新闻 ===== */
+.news-item { padding: 12px 4px; border-bottom: 1px solid #1c2230; transition: background .12s; border-radius: 6px; }
+.news-item:hover { background: rgba(59,130,246,.04); }
+.news-item:last-child { border-bottom: none; }
+.news-item .nt { color: var(--text3); font-size: 13px; margin-bottom: 4px; line-height: 1.5; }
+.news-item .nc { color: var(--text2); font-size: 12px; line-height: 1.65; }
+.news-item .nm { color: var(--text2); font-size: 11px; margin-top: 5px; opacity: .8; }
+.tag { display: inline-block; background: linear-gradient(90deg, rgba(59,130,246,.2), rgba(139,92,246,.15)); color: var(--accent2); border-radius: 4px; padding: 1px 7px; font-size: 11px; margin-right: 6px; font-weight: 600; }
+/* ===== 加载 ===== */
+.loading-mask { position: fixed; inset: 0; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.loading-mask.hidden { display: none; }
+.spinner { width: 38px; height: 38px; border: 3px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2a3242; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #37415a; }
+::-webkit-scrollbar-track { background: transparent; }
+/* ===== 通用弹窗 ===== */
+.modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(3px); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+.modal-mask.show { display: flex; }
+.modal { width: 460px; max-width: 100%; max-height: 84vh; overflow: auto; background: var(--bg2); border: 1px solid var(--border2); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; animation: fadeIn .2s ease; }
+.modal h3 { margin: 0 0 12px; font-size: 15px; color: var(--text3); }
+.modal .kv { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; font-size: 13px; }
+.modal .kv .k { color: var(--text2); }
+.modal .kv .v { color: var(--text3); font-weight: 500; }
+.modal .close { float: right; background: none; border: 0; color: var(--text2); font-size: 18px; cursor: pointer; }
+/* ===== 表格质感 ===== */
+.table-wrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg3) 45%, transparent); }
+.table-wrap tbody tr:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.table-wrap th { position: sticky; top: 0; background: var(--bg2); z-index: 2; }
+/* 资金流向表 · 日期列：移动端只显示 MM-DD，把横向空间让给数值列；
+   桌面端仍显示完整 YYYY-MM-DD。完整日期同时保留在 title 与 data-date 上。 */
+.ff-date { font-variant-numeric: tabular-nums; }
+.ff-date .dt-short { display: none; }
+@media (max-width: 820px) {
+  .ff-date { width: 1%; white-space: nowrap; }
+  .ff-date .dt-short { display: inline; }
+  .ff-date .dt-full { display: none; }
+}
+/* ---- 表格列配置：工具条 + 勾选面板（桌面 / 移动端通用） ---- */
+.tbl-tools { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+.tbl-tools .btn { min-height: 28px; padding: 0 10px; font-size: 11.5px; }
+.col-panel { position: fixed; z-index: 90; min-width: 200px; max-height: 60vh; overflow: auto;
+  background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); padding: 8px; }
+.col-panel-h { font-size: 11.5px; color: var(--text2); padding: 2px 6px 8px; line-height: 1.5; }
+.col-panel-body { display: flex; flex-direction: column; }
+.col-item { display: flex; align-items: center; gap: 8px; padding: 7px 6px; font-size: 12.5px;
+  color: var(--text); border-radius: 6px; cursor: pointer; }
+.col-item:hover { background: var(--bg3); }
+.col-item input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--accent); }
+.col-panel-f { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px;
+  display: flex; justify-content: flex-end; }
+/* ===== 骨架屏 ===== */
+.skeleton { border-radius: 8px; background: linear-gradient(90deg, var(--bg3) 25%, #2a3242 50%, var(--bg3) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton-row { height: 34px; margin: 6px 0; }
+/* ===== 其他 UI 细节 ===== */
+.btn.small { padding: 3px 9px; font-size: 11px; border-radius: 6px; }
+.page-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-item .dot { width: 7px; height: 7px; border-radius: 50%; background: #f43f5e; margin-left: auto; display: none; }
+.nav-item .dot.show { display: block; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.notice { display: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; background: rgba(245,158,11,.12); color: #f59e0b; margin-bottom: 10px; }
+.notice.show { display: block; }
+.pager { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--text2); }
+.markdown-body pre { background: var(--bg3); padding: 10px; border-radius: 8px; overflow-x: auto; }
+.markdown-body table { border-collapse: collapse; }
+.markdown-body table td, .markdown-body table th { border: 1px solid var(--border); padding: 5px 9px; font-size: 12px; }
+/* ===== 登录页 ===== */
+.login-page { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: flex; align-items: center; justify-content: center; }
+.login-card { width: 360px; max-width: 92%; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 32px; box-shadow: var(--shadow); text-align: center; }
+.login-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+.login-brand span { background: var(--brand-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.login-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--text3); }
+.login-card > p { margin: 0 0 22px; font-size: 12px; color: var(--text2); }
+.login-input { width: 100%; box-sizing: border-box; padding: 12px 14px; margin-bottom: 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; color: var(--text3); font-size: 14px; outline: none; transition: border .2s; }
+.login-input:focus { border-color: var(--accent); }
+.login-btn { width: 100%; padding: 12px; margin-top: 6px; background: linear-gradient(90deg, var(--accent), var(--violet)); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.login-btn:hover { opacity: .92; }
+.login-error { margin-top: 12px; color: var(--up); font-size: 12px; min-height: 18px; }
+.login-tip { margin-top: 18px; font-size: 11px; color: var(--text2); }
+
+/* ==================== yl-app-化：底部标签栏 + 底部面板 ==================== */
+:root { --tabbar-h: 54px; }
+.tabbar { display: none; }
+.only-mobile { display: none; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes maskIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 底部面板（动作面板 / 配置面板），桌面端居中卡片，窄屏底部弹出 */
+.sheet-mask { display: flex; position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity .2s ease; }
+.sheet-mask.show { opacity: 1; }
+.sheet { width: 460px; max-width: 100%; max-height: 84vh; overflow: auto; background: var(--bg2);
+  border: 1px solid var(--border2); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; }
+.sheet-grip { display: none; }
+.sheet-title { font-size: 15px; font-weight: 700; color: var(--text3); margin-bottom: 12px; }
+.sheet-msg { font-size: 14px; line-height: 1.7; color: var(--text); padding: 4px 2px 16px; word-break: break-word; }
+.sheet-actions { display: flex; gap: 10px; }
+.sheet-btn { flex: 1; min-height: 44px; border-radius: 11px; border: 1px solid var(--border2);
+  background: var(--bg3); color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: transform .12s, background .16s; }
+.sheet-btn:active { transform: scale(.975); }
+.sheet-btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+.sheet-btn.danger { background: var(--up); border-color: transparent; color: #fff; }
+.sheet-list { display: flex; flex-direction: column; margin: -4px 0 8px; }
+.sheet-row { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 2px;
+  border-bottom: 1px solid var(--border); cursor: pointer; }
+.sheet-row:last-child { border-bottom: 0; }
+.sheet-row input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.sheet-row-label { flex: 1; font-size: 14px; color: var(--text); }
+.sheet-row-tag { font-size: 11px; color: var(--accent2); }
+.sheet-hint { font-size: 12px; color: var(--text2); padding: 4px 2px 12px; }
+.sheet-hint.warn { color: var(--gold); }
+
+@media (max-width: 820px) {
+  .only-mobile { display: block; }
+
+  /* ---- 底部标签栏 ---- */
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--topbar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); transition: transform .24s ease; }
+  body.kb-open .tabbar { transform: translateY(120%); }
+  body.tabbar-hidden .tabbar { display: none; }
+  .tabbar-item { position: relative; flex: 1; min-width: 0; margin: 0; border: 0; background: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 8px 2px 4px; color: var(--text2); font: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: color .16s, transform .12s; }
+  .tabbar-item:active { transform: scale(.93); }
+  .tabbar-item .tb-icon { width: 22px; height: 22px; }
+  .tabbar-item .tb-label { font-size: 10.5px; line-height: 1; letter-spacing: .2px; }
+  .tabbar-item.active { color: var(--accent2); }
+  .tabbar-item.active .tb-icon { stroke-width: 2.2; }
+  .tabbar-item .tb-dot { display: none; position: absolute; top: 6px; left: 50%; margin-left: 7px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--up); }
+  .tabbar-item .tb-dot.show { display: block; }
+
+  /* ---- 弹窗 → 底部面板（#modalBox 沿用原 DOM，仅改形态）---- */
+  .modal-mask { align-items: flex-end; padding: 0; }
+  .modal { position: relative; width: 100%; max-width: 100%; max-height: 82svh;
+    border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    animation: sheetUp .26s cubic-bezier(.32,.72,0,1); }
+  .modal .close { position: absolute; top: 12px; right: 14px; float: none; }
+  .modal h3 { padding-right: 28px; }
+
+  .sheet-mask { align-items: flex-end; padding: 0; }
+  .sheet { width: 100%; max-width: 100%; max-height: 82svh; border-radius: 18px 18px 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    animation: sheetUp .26s cubic-bezier(.32,.72,0,1); }
+  .sheet-grip { display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--border2); margin: 0 auto 14px; }
+
+  /* ---- 大标题 ---- */
+  .topbar { padding-top: calc(14px + env(safe-area-inset-top)); border-bottom-color: transparent; }
+  .topbar h2 { font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+
+  /* ---- 按压反馈 ---- */
+  .btn, .chip, .seg-btn, .tab, .nav-item { transition: transform .12s ease, background .16s, color .16s, border-color .16s; }
+  .btn:active, .chip:active, .seg-btn:active, .tab:active { transform: scale(.965); }
+  .nav-item:active { transform: scale(.98); }
+}
+
+/* ==================== yl-skin：对齐「游龙行情」小程序视觉 ==================== */
+/* ① 调色板：抬升式深色 + 更亮正文 + 大圆角（后声明覆盖前面的同名变量） */
+:root {
+  --bg: #0f1420; --bg2: #151b29; --bg3: #1c2434;
+  --border: #232c3d; --border2: #2f3a4f;
+  --text: #eef2f8; --text2: #9aa5b8; --text3: #f7fafd;
+  --up: #e5484d; --up-bg: rgba(229,72,77,.12);
+  --down: #12a06a; --down-bg: rgba(18,160,106,.12);
+  --shadow: 0 4px 12px rgba(0,0,0,.35);
+  --radius: 13px;
+  /* 斑马纹：与 [data-pin] 冻结列的实色背景保持同色，否则横滑时首列会"跳色" */
+  --pin-even-bg: #181f2e; --pin-hover-bg: #19253e;
+  --card: var(--bg2);   /* 补：原先未定义，导致 .rv-sec/.rv-kpi 背景透明 */
+  --tabbar-h: 58px;
+}
+[data-theme="light"] {
+  --bg: #f4f6fa; --bg2: #ffffff; --bg3: #eef1f7;
+  --border: #e2e7f0; --border2: #d3dae6;
+  --text: #1b2233; --text2: #5b6577; --text3: #0f1729;
+  --up: #d92b2b; --up-bg: rgba(217,43,43,.09);
+  --down: #0e9f6e; --down-bg: rgba(14,159,110,.09);
+  --shadow: 0 2px 10px rgba(16,24,39,.07);
+}
+/* 全站数字等宽对齐（涨跌幅 / 价格 / 成交额纵向可比） */
+body { font-variant-numeric: tabular-nums; }
+/* 修：news-item 原先硬编码深色边框，浅色主题下会发黑 */
+.news-item { border-bottom-color: var(--border); }
+
+/* ==================== 第三批：统一设计令牌 ==================== */
+/* 目的：收敛「三代皮肤」（初始深色 / 浅色 / yl-skin）里各自为政的间距与字号，
+   让后续改动只改令牌、不动样式。这两个命名空间只做「加法」——不重定义上面
+   已有的 --bg/--up 等语义色，因此不会与既有主题产生冲突或回归。 */
+:root {
+  /* 间距刻度：4 / 8 / 12 / 16 / 24（对齐报告建议） */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  /* 字号阶梯：正文 12/13，次级标题 15，标题 17/20 */
+  --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-lg: 15px;
+  --fs-title: 17px; --fs-title-lg: 20px;
+  /* 语义色（toast 用；跟随主题） */
+  --tone-info-bg: var(--bg3);
+  --tone-info-bd: var(--border2);
+  --tone-ok-fg: var(--down);
+  --tone-warn-fg: var(--gold);
+  --tone-err-fg: var(--up);
+}
+
+/* ---------- Toast：级别化 + 无障碍（替换原内联样式） ---------- */
+.toast {
+  position: fixed;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 9999;
+  max-width: min(80vw, 420px);
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--tone-info-bd);
+  background: var(--bg3);
+  color: var(--text3);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: var(--shadow);
+  /* 用 opacity/visibility 而非 display:none：保证 aria-live 容器始终存在于可访问树 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  pointer-events: none;
+}
+.toast--show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+/* 左侧色条快速传达级别（不依赖颜色辨识时可读文案） */
+.toast { border-left: 3px solid var(--tone-info-bd); }
+.toast--success { border-left-color: var(--tone-ok-fg); }
+.toast--warn    { border-left-color: var(--tone-warn-fg); }
+.toast--error   { border-left-color: var(--tone-err-fg); }
+.toast--success { border-color: var(--tone-ok-fg); }
+.toast--warn    { border-color: var(--tone-warn-fg); }
+.toast--error   { border-color: var(--tone-err-fg); }
+/* iOS standalone 浅色主题状态栏修复：
+   apple-mobile-web-app-status-bar-style 固定 black-translucent，状态栏文字恒为白色。
+   深色主题下顶栏本身是深色，白字可读；浅色主题下顶栏是浅底，白字会看不清。
+   这里给顶栏的状态栏区域补一条深色背景过渡带。非 standalone（浏览器内）
+   safe-area-inset-top 恒为 0，此条高度为 0，不影响浏览器内浏览。 */
+body[data-theme="light"] .topbar::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: env(safe-area-inset-top);
+  background: #0b0e14;
+}
+/* 下拉刷新指示器：固定在顶部，初始收在上方，下拉时滑出 */
+#ptrIndicator {
+  position: fixed; top: 0; left: 50%;
+  transform: translate(-50%, -44px);
+  z-index: 60; display: flex; align-items: center; gap: 8px;
+  padding: 7px 18px; border-radius: 20px;
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--text2);
+  font-size: 12px; line-height: 1; transition: transform .18s ease;
+  pointer-events: none;
+}
+#ptrIndicator .ptr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); flex: none; }
+#ptrIndicator.ptr-ready { color: var(--text3); }
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
+@media (max-width: 820px) {
+  /* ② 顶栏 → hero 大标题（参考稿 .hero：22px/700，与页面同底、无分隔线） */
+  .topbar {
+    background: var(--bg);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-bottom: 0;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 8px 54px;
+    align-items: flex-end; row-gap: 6px;
+  }
+  .topbar h2 { font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+  .topbar .btn, .topbar .chip { min-height: 32px; padding: 0 12px; font-size: 11.5px; }
+
+  /* 内容区：左右收到 12px（对齐参考稿卡片的 8~12px 外边距），底部让出 58px 底栏 */
+  .content { padding: 4px 12px calc(14px + var(--tabbar-h) + env(safe-area-inset-bottom)); }
+
+  /* ③ 卡片：去边框 + 抬升阴影（参考稿 .card 的核心特征） */
+  .card, .filter-bar, .rv-sec, .idx-card {
+    border: 0;
+    border-radius: 13px;
+    background: var(--bg2);
+    box-shadow: 0 2px 10px rgba(0,0,0,.30);
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  [data-theme="light"] .card,
+  [data-theme="light"] .filter-bar,
+  [data-theme="light"] .rv-sec,
+  [data-theme="light"] .idx-card { box-shadow: 0 2px 10px rgba(16,24,39,.07); }
+  /* 表格卡少留内边距，把宽度还给数据列 */
+  .card.table-wrap { padding: 10px 8px 12px; }
+  .card h3 { font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+  .card h3::before { background: var(--accent); }
+  .card .desc { font-size: 11.5px; }
+
+  /* ④ 分段控件 / 徽标 → 药丸（参考稿 .toggle / .badge） */
+  .seg { background: var(--bg3); border-color: transparent; border-radius: 999px; padding: 3px; }
+  .seg-btn { border-radius: 999px; font-weight: 600; }
+  .seg-btn.active { background: var(--accent); color: #fff; box-shadow: none; }
+  .chip.on { background: var(--accent); border-color: transparent; }
+  .ff-hot-item { border-color: transparent; background: var(--bg3); }
+
+  /* ⑤ 按钮：扁平品牌色 + 10px 圆角（参考稿 .btn），去掉发光 */
+  .btn { border-radius: 10px; font-weight: 600; }
+  .btn.primary { background: var(--accent); border-color: transparent; box-shadow: none; }
+  .btn:hover { background: var(--bg3); transform: none; }
+  .btn.primary:hover { box-shadow: none; }
+
+  /* ⑥ 指标格 → 二级抬升面（参考稿把内层信息放在 --bg-elev-2 上） */
+  .kk-item { border: 0; background: var(--bg3); border-radius: 10px; }
+
+  /* ⑦ 底部标签栏：58px + 抬升面 + 11px 标签（参考稿 .tabbar） */
+  .tabbar {
+    background: var(--bg2);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 18px rgba(0,0,0,.20);
+  }
+  [data-theme="light"] .tabbar { box-shadow: 0 -4px 14px rgba(16,24,39,.06); }
+  .tabbar-item { padding: 9px 2px 5px; gap: 4px; }
+  .tabbar-item .tb-icon { width: 21px; height: 21px; }
+  .tabbar-item .tb-label { font-size: 11px; font-weight: 500; }
+  .tabbar-item.active .tb-label { font-weight: 600; }
+
+  /* ⑧ 底部面板 / 弹窗：参考稿 .panel 的悬浮感 */
+  .sheet, .modal { box-shadow: 0 -12px 34px rgba(0,0,0,.30); }
+  .sheet-title, .modal h3 { font-size: 15px; font-weight: 600; }
+
+  /* ⑨ 列表行：参考稿 .row（标题 13.5/600 + 摘要 12 + 细分隔线） */
+  .news-item { padding: 12px 2px; border-bottom: 1px solid var(--border); border-radius: 0; }
+  .news-item .nt { font-size: 13.5px; font-weight: 600; }
+  .news-item .nc { font-size: 12px; }
+  .ff-sug { padding: 11px 12px; }
+  .col-item { padding: 10px 8px; font-size: 13px; }
+}
+
+/* ==================== yl-skin2：层次与标题层级修正 ==================== */
+/* 卡片内的「嵌套面」比外层卡片再深一级（参考稿 --bg-elev-2），才有层次感 */
+.rv-kpi { background: var(--bg3); border: 0; border-radius: 12px; }
+.rv-kpi.hl { background: var(--rv-blue-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+
+@media (max-width: 820px) {
+  /* 顶栏已是大标题，页内 h1 降到小节标题量级，避免两层大标题互相打架 */
+  .rv-hero h1 { font-size: 18px; letter-spacing: .2px; }
+  .rv-hero .sub { font-size: 11.5px; }
+  .rv-hero { margin-bottom: 4px; gap: 8px; }
+  .topbar h2 { line-height: 1.25; }
+  /* 概览页的分节卡片标题与编号徽标对齐参考稿 .card-title */
+  .rv-sec-h h2 { font-size: 15px; }
+  .rv-sec-h h2 .idx { width: 22px; height: 22px; line-height: 22px; border-radius: 6px; font-size: 12px; margin-right: 7px; }
+}
+
+/* ==================== 第三批：统一字号阶梯 ====================
+   问题：同一元素（如 .topbar h2）在 6 处媒体查询里分别写成 13/14/15/19/21px，
+   `.card h3` 也是 13 / 13.5px 并存 —— 没有"层级"只有"凑巧"。
+   这里用令牌把它钉成 4 级（页面标题 / 分节标题 / 卡片标题 / 正文），
+   后续调字号只改 :root 的 --fs-* 即可全局生效。
+   放在样式表末尾：非 !important，只保证与前面权重相同的规则由后者胜出，
+   不破坏任何既有主题（深色/浅色/yl-skin）。 */
+.topbar h2 { font-size: var(--fs-title); font-weight: 700; }
+.card h3 { font-size: var(--fs-md); }
+.rv-sec-h h2 { font-size: var(--fs-lg); }
+/* 手机端 hero 标题提升到 20px（覆盖原 13/14/15/19/21px 五种写法）。
+   不再额外加 420px 的回落规则：390px 机型恰恰是主要目标设备，
+   折行问题改由 .topbar 的 flex 换行与 line-height 处理。 */
+@media (max-width: 820px) {
+  .topbar h2 { font-size: var(--fs-title-lg); line-height: 1.25; }
+}
+</style>
+</head>
+<body>
+<button id="menuBtn" title="菜单" aria-label="打开菜单">☰</button>
+<div id="menuOverlay"></div>
+<!-- 登录页 -->
+<div id="loginPage" class="login-page" style="display:none;">
+  <div class="login-card">
+    <div class="login-brand">游龙<span>Agent</span></div>
+    <h2>系统登录</h2>
+    <p>股票 AI 助手 · 全球行情 · 智能监控</p>
+    <input type="text" id="loginUser" class="login-input" placeholder="用户名" autocomplete="username">
+    <input type="password" id="loginPass" class="login-input" placeholder="密码" autocomplete="current-password">
+    <button id="loginBtn" class="login-btn">登 录</button>
+    <div id="loginError" class="login-error"></div>
+    <div class="login-tip">默认账号见 .env 配置（AUTH_ENABLED=true 时生效）</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">游龙<span>Agent</span></div>
+      <div class="sub">股票 AI 助手 · 全球行情 · 智能监控</div>
+    </div>
+    <nav class="nav" id="nav">
+      <!-- 图标由 TAB_ICONS（与底部标签栏同一套 inline SVG）在脚本里统一注入，
+           避免 emoji 跨平台渲染不一致（Windows Chrome 上 🇺🇸 会渲染成字母 "US"）。 -->
+      <div class="nav-item active" data-page="overview"><span class="icon"></span>市场概览</div>
+      <div class="nav-item" data-page="ai"><span class="icon"></span>AI 投研助手</div>
+      <div class="nav-item" data-page="etf"><span class="icon"></span>ETF 行情</div>
+      <div class="nav-item" data-page="usetf"><span class="icon"></span>美股 ETF</div>
+      <div class="nav-item" data-page="datacenter"><span class="icon"></span>数据中心</div>
+      <div class="nav-item" data-page="fundflow"><span class="icon"></span>资金流向</div>
+      <div class="nav-item" data-page="monitor"><span class="icon"></span>监控信号<span class="dot" id="monitorDot"></span></div>
+      <div class="nav-item" data-page="backtest"><span class="icon"></span>策略回测·统计</div>
+      <div class="nav-item" data-page="news"><span class="icon"></span>财经简报</div>
+      <div class="nav-item" data-page="settings" id="navSettings" data-require-admin style="display:none"><span class="icon"></span>设置</div>
+    </nav>
+    <div class="foot" id="footInfo">数据加载中…</div>
+    <div class="foot" id="appVersion" style="font-size:11px;color:var(--text2);padding:2px 18px 6px;">游龙Agent v2.0.7</div>
+    <div style="padding: 8px 18px 14px; border-top: 1px solid var(--border);">
+      <button class="chip" id="themeBtn" style="width:100%; text-align:center;">🌗 切换亮色主题</button>
+      <button class="chip only-mobile" id="tabCfgBtn" style="width:100%; text-align:center; margin-top:8px;">自定义底部标签</button>
+    </div>
+    <div style="padding: 8px 18px 14px; border-top: 1px solid var(--border);">
+      <div id="userInfo" style="display:none; font-size:12px; color:var(--text2); margin-bottom:8px; text-align:center;">
+        <span id="userName" style="color:var(--text3); font-weight:600;"></span>
+        <span id="userRole" style="margin-left:4px; padding:1px 5px; border-radius:3px; background:var(--bg3); font-size:11px;"></span>
+      </div>
+      <button class="chip" id="logoutBtn" style="width:100%; text-align:center; display:none;">退出登录</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 市场概览 -->
+    <section class="page active" id="page-overview">
+      <div class="topbar"><h2>市场概览 · 主线情绪复盘</h2><span class="spacer"></span>
+        <span class="chip" id="ovTime"></span>
+        <button class="btn" id="ovRefresh">刷新</button></div>
+      <div class="content">
+        <!-- Hero -->
+        <div class="rv-hero">
+          <div>
+            <h1>A股主线与情绪复盘</h1>
+            <div class="sub" id="ovSub">数据加载中…</div>
+          </div>
+          <div class="meta" id="ovMeta"></div>
+        </div>
+        <div class="rv-disclaimer">⚠ <b>免责声明：</b>本页为市场数据复盘，仅供研究参考，不构成任何投资建议。数据为实时快照，请以交易所披露为准。</div>
+
+        <!-- 1. 大盘速览 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">1</span>大盘速览</h2><span class="hint" id="ovKpiHint"></span></div>
+          <div class="rv-kpi-grid" id="ovKpi"></div>
+          <div class="rv-stat-bar" id="ovStat"></div>
+        </div>
+
+        <!-- 2. 情绪温度计 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">2</span>情绪温度计</h2><span class="hint">涨停 / 封板 / 连板高度 / 市场广度</span></div>
+          <div class="rv-gauge-wrap">
+            <div class="rv-gauge-box" id="ovGauge"></div>
+            <div class="rv-emotion-cards" id="ovEmotionCards"></div>
+          </div>
+          <div class="rv-verdict" id="ovVerdict"></div>
+        </div>
+
+        <!-- 3. 涨停梯队 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">3</span>涨停梯队</h2><span class="hint" id="ovLadderHint"></span></div>
+          <div class="rv-ladder" id="ovLadder"></div>
+        </div>
+
+        <!-- 4. 资金流向 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">4</span>资金流向</h2><span class="hint">行业主力净流入 / 净流出（亿元）</span></div>
+          <div class="rv-flow-grid" id="ovFlow"></div>
+          <div class="rv-callout" id="ovFlowCallout" style="display:none"></div>
+        </div>
+
+        <!-- 5. 主线识别 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">5</span>主线识别</h2><span class="hint">资金 × 涨幅 × 梯队 三维验证</span></div>
+          <div class="rv-ml-grid" id="ovMainline"></div>
+        </div>
+
+        <!-- 6. 预警 -->
+        <div class="rv-sec" id="ovWarnSec" style="display:none">
+          <div class="rv-sec-h"><h2><span class="idx">6</span>延续性预警</h2><span class="hint">主线与情绪能否延续的关键风险</span></div>
+          <div class="rv-warn-list" id="ovWarn"></div>
+        </div>
+
+        <!-- 7. 全球市场 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">7</span>全球市场</h2><span class="hint">港股 / 韩股 / 美股</span></div>
+          <div id="ovGlobal"></div>
+        </div>
+
+        <!-- 8. 策略统计天梯 -->
+        <div class="rv-sec">
+          <div class="rv-sec-h"><h2><span class="idx">8</span>策略统计天梯</h2><span class="hint" id="ovLbHint">ETF 主力净流入榜前 50 · 按总收益率倒序（后台计算）</span></div>
+          <div class="table-wrap scroll-x" id="ovLb"></div>
+        </div>
+
+        <!-- 8. 隔夜判断 -->
+        <div class="rv-overnight" id="ovOvernight"></div>
+        <div class="rv-foot" id="ovFoot"></div>
+      </div>
+    </section>
+
+    <!-- AI 助手 -->
+    <section class="page" id="page-ai">
+      <div class="topbar"><h2>AI 投研助手</h2><span class="spacer"></span>
+        <span id="llmBadge" class="chip"></span>
+        <button class="btn" id="aiReset" data-require-admin>清空会话</button></div>
+      <div class="content chat-wrap">
+        <div class="quick-q" id="quickQ">
+          <button class="chip">今天全球大盘怎么样？</button>
+          <button class="chip">哪些 ETF 涨幅最大？</button>
+          <button class="chip">热门资金流向哪里？</button>
+          <button class="chip">最近的财经新闻</button>
+          <button class="chip">查看监控池</button>
+          <button class="chip">扫描 K 线信号</button>
+        </div>
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="问点什么，比如：帮我分析恒生科技走势、半导体板块资金流向…" autocomplete="off">
+          <button class="btn primary" id="chatSend">发送</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETF 行情 -->
+    <section class="page" id="page-etf">
+      <div class="topbar"><h2>ETF 行情 · 主力净流入榜</h2><span class="spacer"></span>
+        <button class="btn" id="etfRefresh">刷新</button>
+        <button class="btn" id="etfExport">导出CSV</button></div>
+      <div class="content">
+        <div class="filter-bar">
+          <label>涨幅</label>
+          <select id="fChange"><option value="">全部</option><option value="up">上涨</option><option value="down">下跌</option></select>
+          <label>资金</label>
+          <select id="fFlow"><option value="">全部</option><option value="in">净流入</option><option value="out">净流出</option></select>
+          <label>搜索</label>
+          <input type="text" id="fSearch" placeholder="代码/名称" style="width:130px">
+          <span class="spacer"></span>
+          <span class="filter-status"><span class="status-dot" id="etfDot"></span><span id="etfStatus">就绪</span></span>
+        </div>
+        <div class="card table-wrap">
+          <table id="etfTable">
+            <thead><tr id="etfHead"></tr></thead>
+            <tbody id="etfBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 美股 ETF -->
+    <section class="page" id="page-usetf">
+      <div class="topbar"><h2>美股 ETF 行情</h2><span class="spacer"></span>
+        <button class="btn" id="usetfRefresh">刷新</button>
+        <button class="btn" id="usetfExport">导出CSV</button></div>
+      <div class="content">
+        <div class="filter-bar">
+          <label>涨幅</label>
+          <select id="ufChange"><option value="">全部</option><option value="up">上涨</option><option value="down">下跌</option></select>
+          <label>搜索</label>
+          <input type="text" id="ufSearch" placeholder="代码/名称" style="width:140px">
+          <span class="spacer"></span>
+          <span class="filter-status"><span class="status-dot" id="usetfDot"></span><span id="usetfStatus">就绪</span></span>
+        </div>
+        <div class="card table-wrap">
+          <table id="usetfTable">
+            <thead><tr id="usetfHead"></tr></thead>
+            <tbody id="usetfBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据中心 -->
+    <section class="page" id="page-datacenter">
+      <div class="topbar"><h2>数据中心 · 同花顺</h2><span class="spacer"></span>
+        <span class="chip" id="dcTime"></span>
+        <button class="btn" id="dcRefresh">刷新</button></div>
+      <div class="content">
+        <div class="tabs" id="dcGroupTabs"></div>
+        <div class="tabs" id="dcModuleTabs"></div>
+        <div class="tabs" id="dcBoardTabs"></div>
+        <div class="card">
+          <h3 id="dcTitle">龙虎榜</h3>
+          <div class="desc" id="dcDesc"></div>
+          <div id="dcBody" class="table-wrap scroll-x"></div>
+          <div id="dcPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 监控信号 -->
+    <section class="page" id="page-monitor">
+      <div class="topbar"><h2>监控信号</h2><span class="spacer"></span>
+        <span id="tradeBadge" class="chip"></span>
+        <button class="btn" id="notifyBtn" title="命中信号时桌面提醒">🔔 信号提醒</button>
+        <button class="btn" id="wlRefresh" data-require-admin>刷新监控池</button>
+        <button class="btn primary" id="scanBtn" data-require-admin>执行扫描</button></div>
+      <div class="content">
+        <div class="summary-grid" id="sigSummary"></div>
+        <div class="card">
+          <h3>监控池（多来源加权评分）</h3>
+          <div class="tabs" id="poolTabs">
+            <button class="tab active" data-tab="all">全部</button>
+            <button class="tab" data-tab="stock">📗 股票</button>
+            <button class="tab" data-tab="etf">📘 ETF</button>
+          </div>
+          <div id="watchPool" class="table-wrap scroll-x"></div>
+          <div class="form-row" style="margin-top:10px" data-require-admin>
+            <input type="text" id="poolAddCode" placeholder="添加代码，如 159516" style="width:150px">
+            <input type="text" id="poolAddName" placeholder="名称（可选）" style="width:150px">
+            <button class="btn small" id="poolAddBtn">+ 添加</button>
+          </div>
+          <div class="desc" id="poolDesc" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <h3>信号日志</h3>
+          <div class="tabs" id="sigTabs">
+            <button class="tab active" data-sig="all">全部</button>
+            <button class="tab" data-sig="kline">K线做多</button>
+            <button class="tab" data-sig="volume">5分钟放量</button>
+            <button class="tab" data-sig="resonance">情绪共振</button>
+          </div>
+          <div id="signalList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 策略回测 -->
+    <section class="page" id="page-backtest">
+      <div class="topbar"><h2>📈 策略回测</h2><span class="spacer"></span>
+        <input type="text" id="btCode" placeholder="股票/ETF 代码，如 002594、588060" style="width:220px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:6px 10px;font-size:13px;outline:none">
+        <input type="date" id="btStart" title="起始日期（可选）" style="background:var(--bg2);border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:6px 10px;font-size:12px;outline:none">
+        <button class="btn primary" id="btRun">开始回测</button></div>
+      <div class="content">
+        <div class="card" id="btResult" style="display:none">
+          <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 id="btTitle" style="margin:0">回测结果</h3>
+            <span class="desc" id="btMeta"></span>
+            <span class="spacer"></span>
+            <button class="btn small" id="btCopy">复制交易明细</button>
+          </div>
+          <div class="summary-grid" id="btSummary" style="margin-top:12px"></div>
+          <div id="btChart" style="height:260px"></div>
+          <div id="btOpen" class="desc" style="margin-top:8px"></div>
+          <div id="btTableWrap" class="table-wrap scroll-x" style="margin-top:12px"></div>
+        </div>
+        <div class="card" id="btEmpty">
+          <div class="empty">输入代码点击“开始回测”：按当前策略（净占比≥历史75分位 + 穿头 + 14日涨幅&gt;0；卖出：硬止损 / 情绪转弱连续2日）跑历史交易。回测口径：初始资金 10 万，每个 B 按 1 万元买入，遇到 S 一次性全部卖出（前面没有未平仓 B 的 S 忽略不计）。展示胜率、累计盈亏、年化、回撤、资金曲线与逐笔明细。</div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0">📋 策略统计（资金流向页搜索的 ETF 自动保存）</h3>
+            <span class="desc">配对规则：每个 B 买入 1 万元，遇 S 一次性全部卖出（无未平仓 B 的 S 忽略）。点击行查看逐笔明细与 B/S 点位对照。</span>
+            <span class="spacer"></span>
+            <button class="btn small" id="statsRefresh">刷新</button>
+            <button class="btn small" id="statsClear" style="color:var(--down)">清空</button>
+          </div>
+          <div id="statsDetail" style="display:none;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0"></div>
+          <div class="table-wrap scroll-x" id="statsTableWrap" style="margin-top:8px"><div class="empty">加载中…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 财经简报 -->
+    <section class="page" id="page-news">
+      <div class="topbar"><h2>财经简报</h2><span class="spacer"></span>
+        <button class="btn" id="newsRefresh">刷新</button>
+        <button class="btn primary" id="reviewBtn">📝 每日行情总结</button>
+        <button class="btn" id="briefBtn">AI 生成简报</button></div>
+      <div class="content">
+        <div class="card" id="reviewBox" style="display:none">
+          <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 id="reviewTitle" style="margin:0">📝 每日行情总结</h3>
+            <span class="spacer"></span>
+            <select id="reviewStyle" title="写作风格" style="background:var(--bg2);border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:5px 8px;font-size:12px;outline:none">
+              <option value="professional">专业简练</option>
+              <option value="vivid">自媒体生动</option>
+              <option value="concise">极简要点</option>
+            </select>
+            <button class="btn small" id="reviewCopy">📋 复制全文</button>
+            <button class="btn small" id="reviewRegen">🔄 重新生成</button>
+          </div>
+          <div class="desc" id="reviewMeta"></div>
+          <div id="reviewContent" class="markdown-body"></div>
+        </div>
+        <div class="card" id="briefBox" style="display:none">
+          <h3>AI 财经简报</h3><div id="briefContent" style="white-space:pre-wrap;line-height:1.85;font-size:13px;color:var(--text3)"></div>
+        </div>
+        <div class="card"><h3>实时快讯</h3><div id="newsList"></div></div>
+      </div>
+    </section>
+
+    <!-- 资金流向 -->
+    <section class="page" id="page-fundflow">
+      <div class="topbar"><h2 id="ffPageTitle">💰 资金流向</h2><span class="spacer"></span>
+        <div style="position:relative">
+          <input type="text" id="ffCode" placeholder="名称 / 代码，如 半导体设备ETF、159516" autocomplete="off" style="width:240px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:6px 30px 6px 10px;font-size:13px;outline:none">
+          <button id="ffReset" title="清空搜索框，重新从主力净流入榜选择" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);cursor:pointer;font-size:15px;line-height:1;padding:4px 6px">✕</button>
+          <div id="ffSuggest" style="display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:99;background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)"></div>
+        </div>
+        <button class="btn primary" id="ffQuery">查询</button>
+        <button class="btn" id="ffRefresh">刷新</button></div>
+      <div class="ff-chips" id="ffChips" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 22px 10px">
+        <span class="desc" style="font-size:12px">常用：</span>
+        <button class="chip" data-code="159516">半导体设备</button>
+        <button class="chip" data-code="512760">芯片</button>
+        <button class="chip" data-code="512480">半导体</button>
+        <button class="chip" data-code="159819">人工智能</button>
+        <button class="chip" data-code="515030">新能源车</button>
+        <button class="chip" data-code="510880">红利</button>
+        <button class="chip" data-code="510300">沪深300</button>
+        <button class="chip" data-code="512880">证券</button>
+      </div>
+      <div id="ffSignalBanner" style="display:none;margin:0 22px 12px;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer"></div>
+      <div class="content">
+        <div class="card" id="ffHotCard" style="display:none">
+          <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 style="margin:0">🔥 热门 ETF 主力净流入 TOP8</h3>
+            <span class="spacer"></span>
+            <span class="desc" id="ffHotUpdated"></span>
+          </div>
+          <div id="ffHotList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="align-items:flex-end;gap:24px;flex-wrap:wrap">
+            <div style="font-size:18px;font-weight:700;color:var(--text3)" id="ffName">--</div>
+            <div class="desc" id="ffSub">请输入 6 位代码（A 股/ETF）</div>
+            <span class="spacer"></span>
+            <div class="desc" id="ffSource"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="kk-grid" id="ffKpi"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 style="margin:0" id="ffChartTitle">主力净流入（柱）+ 收盘价（折线）</h3>
+            <span class="spacer"></span>
+            <div class="seg" id="ffFlowType">
+              <button class="seg-btn active" data-flow="main">主力净流入</button>
+              <button class="seg-btn" data-flow="netall">净流入合计</button>
+              <button class="seg-btn" data-flow="super" id="ffSuperBtn" style="display:none">超大单净流入</button>
+            </div>
+            <div class="seg" id="ffRange">
+              <button class="seg-btn active" data-range="1m">近 1 月</button>
+              <button class="seg-btn" data-range="3m">近 3 月</button>
+              <button class="seg-btn" data-range="6m">近 6 月</button>
+              <button class="seg-btn" data-range="1y">近 1 年</button>
+              <button class="seg-btn" data-range="all">全部</button>
+            </div>
+          </div>
+          <div id="ffMainChart" style="height:340px;margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1;min-width:280px">
+              <h3>今日主力流向（万元）</h3>
+              <div id="ffTodayRows" style="font-size:14px"></div>
+            </div>
+            <div style="flex:1;min-width:280px">
+              <h3>大单/中单/小单分布（今日）</h3>
+              <div id="ffBarChart" style="height:260px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 id="ffTableTitle" style="margin:0">每日资金流向明细</h3>
+            <span class="spacer"></span>
+            <select id="ffTableRange" title="明细表时间范围" style="background:var(--bg2);border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:5px 8px;font-size:12px;outline:none">
+              <option value="90">近90日</option>
+              <option value="180">近180日</option>
+              <option value="500" selected>全部(500)</option>
+            </select>
+            <button class="btn small" id="ffExport">导出CSV</button>
+          </div>
+          <div class="notice" id="ffNotice"></div>
+          <div id="ffTable" class="table-wrap"></div>
+          <div class="pager" id="ffPager" style="display:none"></div>
+          <div class="desc" id="ffSigStats" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="page" id="page-settings">
+      <div class="topbar"><h2>设置</h2><span class="spacer"></span>
+        <button class="btn" id="settingsRefresh">刷新</button></div>
+      <div class="content settings-wrap">
+        <div class="card">
+          <h3>🤖 大模型配置（AI 问答 / 每日行情总结 / 财经简报）</h3>
+          <div class="desc">保存后即时生效，无需重启。Key 留空表示不修改已保存的 Key。</div>
+          <div class="form-grid">
+            <label class="span2">API Key <input type="password" id="setApiKey" placeholder="输入 Key 或留空不修改" autocomplete="off"></label>
+            <label>模型 <input type="text" id="setModel" placeholder="如 deepseek-v4-flash-ga-260731"></label>
+            <label>Base URL <input type="text" id="setBaseUrl" placeholder="https://ark.cn-beijing.volces.com/api/v3"></label>
+            <label>超时(秒) <input type="number" id="setTimeout" placeholder="60"></label>
+            <label>Temperature <input type="number" id="setTemp" step="0.1" placeholder="0.7"></label>
+            <label>Max Tokens <input type="number" id="setMaxTokens" placeholder="1500"></label>
+          </div>
+          <div class="row" style="margin-top:12px;align-items:center">
+            <span class="chip" id="llmStatus">未配置</span>
+            <span class="spacer"></span>
+            <button class="btn" id="llmTest">测试连接</button>
+            <button class="btn primary" id="llmSave">保存配置</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📝 行情总结提示词（可自定义）</h3>
+          <div class="desc">留空使用内置模板；用户提示词中用 <code>{data}</code> 占位符插入今日数据。保存后立即生效。</div>
+          <div class="form-grid">
+            <label class="span2">系统提示词 <textarea id="rpSystem" rows="4" placeholder="系统提示词（留空=内置模板）"></textarea></label>
+            <label class="span2">用户提示词 <textarea id="rpUser" rows="6" placeholder="用户提示词，可用 {data} 插入今日数据（留空=内置模板）"></textarea></label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="rpReset">恢复默认</button>
+            <span class="spacer"></span>
+            <button class="btn primary" id="rpSave">保存提示词</button>
+          </div>
+        </div>
+        <div class="card" id="cardUsers">
+          <h3>👥 用户与权限</h3>
+          <div class="desc">角色：admin 全部功能 / viewer 只读。修改后即时生效。</div>
+          <div id="userTableWrap" class="table-wrap"></div>
+          <div class="form-row" style="margin-top:12px">
+            <input type="text" id="uName" placeholder="用户名" style="width:140px">
+            <input type="password" id="uPass" placeholder="密码（留空=不修改）" style="width:180px">
+            <select id="uRole" style="width:110px"><option value="viewer">viewer</option><option value="admin">admin</option></select>
+            <button class="btn primary" id="uSave">保存用户</button>
+          </div>
+          <div class="desc" style="margin-top:8px;color:var(--text2)">提示：添加新用户需填密码；编辑已有用户密码留空则保持不变。不能删除自己或最后一个 admin。</div>
+        </div>
+        <div class="card">
+          <h3>📡 监控策略</h3>
+          <div class="desc">问财选股语句与数量、MA 周期、放量倍数、自动扫描间隔。保存后即时生效，下次构建监控池 / 扫描时自动使用。</div>
+          <div class="form-grid">
+            <label class="span2">问财苛刻问句 <textarea id="mQuestion" rows="2"></textarea></label>
+            <label class="span2">问财宽松问句 <textarea id="mQuestionLoose" rows="2"></textarea></label>
+            <label>问财 TopN <input type="number" id="mTopN" placeholder="15"></label>
+            <label>监控池上限 <input type="number" id="mMaxStocks" placeholder="30"></label>
+            <label>K线 MA 周期 <input type="number" id="mMaPeriod" placeholder="50"></label>
+            <label>放量倍数(≥) <input type="number" id="mVolumeMultiple" step="0.5" placeholder="3"></label>
+            <label>K线扫描间隔(分) <input type="number" id="mKlineInterval" placeholder="30"></label>
+            <label>放量扫描间隔(分) <input type="number" id="mVolInterval" placeholder="5"></label>
+          </div>
+          <div class="strategy-box" style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <strong style="color:var(--accent);font-size:15px">🎯 情绪-形态-趋势共振策略（可配置）</strong>
+              <span class="chip" id="mResVersion" style="font-size:11px">v2.0.2-config</span>
+              <span class="spacer"></span>
+              <button class="btn small" id="mResReset" title="恢复以下默认参数：75分位 / 保底5% / 仅穿头 / 14日涨幅>0 / 放量关 / 均线关；止损5% / 转弱连续2日">恢复默认</button>
+            </div>
+            <div class="desc" style="margin-bottom:8px">买入、卖出条件全部可开关、可调参，保存后即时生效（资金流页 B/S 标记与【策略回测】自动按新参数重算）。</div>
+            <div id="mResSummary" class="desc" style="background:var(--bg3);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.7"></div>
+            <div class="desc" style="font-weight:700;color:var(--text3);margin-bottom:6px">📥 买入条件（同日全部满足才触发 B）</div>
+            <div class="form-grid">
+              <label>主力净占比分位 <input type="number" id="mResP75" placeholder="75" min="5" max="99" title="买入当日主力净占比需达到“历史净占比的第N分位”"><span class="hint">买入当日净占比 ≥ 历史 P75（默认75分位）</span></label>
+              <label>保底净占比(%) <input type="number" id="mResMinRatio" placeholder="5" min="0" max="50" step="0.5" title="历史样本不足20个时使用的保底阈值"><span class="hint">历史样本不足 20 个时用保底值（默认5%）</span></label>
+              <label>K线形态
+                <select id="mResBreakoutMode" title="仅穿头：当日最高价突破前高；穿头破脚：再要求当日最低价跌破前低">
+                  <option value="high">仅穿头（高 &gt; 前高）</option>
+                  <option value="both">穿头破脚（高&gt;前高 且 低&lt;前低）</option>
+                </select>
+                <span class="hint">默认仅穿头：最高价突破昨日最高</span>
+              </label>
+              <label>动量周期(日) <input type="number" id="mResMomentumDays" placeholder="14" min="2" max="30" title="N日涨幅周期，默认14日"><span class="hint">默认 14 日涨幅 &gt; 0</span></label>
+              <label>动量涨幅下限(%) <input type="number" id="mResMomentumMin" placeholder="0" min="0" max="30" step="0.5" title="N日涨幅需大于该值（0=只要>0）"><span class="hint">0 表示只要 N 日涨幅为正</span></label>
+              <label style="display:flex;align-items:center;gap:6px;padding-top:16px">
+                <input type="checkbox" id="mResVolumeEnabled" title="要求当日成交量 ≥ 5日均量×倍数"> 放量过滤（可选）
+              </label>
+              <label>量能倍数(≥5日均量×) <input type="number" id="mResVolumeMultiple" placeholder="0.8" min="0.1" max="5" step="0.1" title="开启放量过滤后生效"><span class="hint">开启后：当日量 ≥ 5日均量 × 该倍数</span></label>
+              <label style="display:flex;align-items:center;gap:6px;padding-top:16px">
+                <input type="checkbox" id="mResMa20Enabled" title="要求满足20日均线条件"> 20日均线过滤（可选）
+              </label>
+              <label>均线模式
+                <select id="mResMa20Mode" title="方向向上：今日20日线 &gt; 昨日20日线；站上：收盘价 ≥ 20日线">
+                  <option value="rising">20日线方向向上</option>
+                  <option value="above">收盘站上20日线</option>
+                </select>
+                <span class="hint">开启后生效，默认“方向向上”</span>
+              </label>
+            </div>
+            <div class="desc" style="font-weight:700;color:var(--text3);margin:12px 0 6px">📤 卖出条件（任一触发即标 S）</div>
+            <div class="form-grid">
+              <label>硬止损(%) <input type="number" id="mResStopLoss" placeholder="5" min="1" max="20" title="持仓亏损达到该百分比，单日即卖出"><span class="hint">亏损达到该比例，当日收盘即触发（默认5%）</span></label>
+              <label>情绪转弱连续天数 <input type="number" id="mResWeakDays" placeholder="2" min="1" max="10" title="净流入为负 且 净占比&lt;-阈值 需连续满足的天数"><span class="hint">默认连续 2 日：主力净流入&lt;0 且 净占比&lt;-阈值</span></label>
+              <label style="display:flex;align-items:center;gap:6px;padding-top:16px">
+                <input type="checkbox" id="mResWeakUseP75" checked title="转弱阈值用历史分位（与买入分位一致），否则用下面的固定值"> 转弱阈值用历史分位
+              </label>
+              <label>固定转弱阈值(%) <input type="number" id="mResWeakPct" placeholder="5" min="0" max="30" step="0.5" title="未勾选“用历史分位”时使用"><span class="hint">未勾选“用历史分位”时生效（默认5%）</span></label>
+            </div>
+            <div class="desc" style="margin-top:10px;color:var(--text2)">💡 回测口径：初始资金 10 万，每个 B 按 1 万元买入，遇到 S 一次性全部卖出（前面没有未平仓 B 的 S 忽略不计），每笔盈亏 = 1万 × 涨跌幅，期末资金 = 10万 + 累计盈亏。</div>
+          </div>
+          <div class="row" style="margin-top:12px;align-items:center">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)">
+              <input type="checkbox" id="mAutoScan"> 开启自动扫描（交易时段内按间隔自动检测信号）
+            </label>
+            <span class="spacer"></span>
+            <button class="btn primary" id="monitorSave">保存监控策略</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🗒️ 运行日志</h3>
+          <div class="row" style="align-items:center;gap:10px;margin-bottom:8px">
+            <span class="desc">最近服务日志，便于排查数据源限速 / 策略问题。</span>
+            <span class="spacer"></span>
+            <button class="btn small" id="logsRefresh">刷新</button>
+          </div>
+          <pre id="logsView" style="max-height:320px;overflow:auto;background:var(--bg3);border-radius:8px;padding:10px;font-size:11px;color:var(--text2);white-space:pre-wrap"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal" id="modalBox" tabindex="-1">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle"></h3>
+    <div class="kv" id="modalBody"></div>
+  </div>
+</div>
+<div class="loading-mask hidden" id="loading"><div class="spinner"></div></div>
+
+<script src="/static/app/01-core.js"></script>
+<script src="/static/app/02-shell.js"></script>
+<script src="/static/app/03-overview.js"></script>
+<script src="/static/app/04-market.js"></script>
+<script src="/static/app/05-fundflow.js"></script>
+<script src="/static/app/06-agent.js"></script>
+<script src="/static/app/07-datacenter.js"></script>
+<script src="/static/app/08-review.js"></script>
+<script src="/static/app/09-boot.js"></script>
+</script>
+</body>
+</html>

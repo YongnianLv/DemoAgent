@@ -1,0 +1,56 @@
+<view class="ac" wx:if="{{card}}">
+  <view class="ac-head" wx:if="{{card.title}}">
+    <text class="ac-title">{{card.title}}</text>
+  </view>
+
+  <!-- 列表型：quotes / rank / signals / news -->
+  <view wx:if="{{card.rows && card.rows.length}}" class="ac-rows">
+    <view
+      class="ac-row"
+      wx:for="{{card.rows}}"
+      wx:key="index"
+      data-code="{{item.code}}"
+      bindtap="onRowTap"
+    >
+      <view class="ac-row-main">
+        <view class="ac-row-title ellipsis">{{item.title}}</view>
+        <view class="ac-row-sub ellipsis" wx:if="{{item.sub}}">{{item.sub}}</view>
+        <view class="ac-bar" wx:if="{{card.type === 'rank'}}">
+          <view class="ac-bar-in" style="width:{{item.bar}}%"></view>
+        </view>
+      </view>
+      <view class="ac-row-right">
+        <view class="ac-row-val num {{item.cls}}">{{item.right}}</view>
+        <view class="ac-row-sub num {{item.cls}}" wx:if="{{item.rightSub}}">{{item.rightSub}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- KPI 网格 -->
+  <view wx:if="{{card.items && card.items.length}}" class="ac-metrics">
+    <view class="ac-metric" wx:for="{{card.items}}" wx:key="index">
+      <view class="ac-metric-label">{{item.label}}</view>
+      <view class="ac-metric-value num {{item.trend === 'up' ? 'up' : (item.trend === 'down' ? 'down' : '')}}">
+        {{item.value}}<text class="ac-metric-unit">{{item.unit}}</text>
+      </view>
+      <view class="ac-metric-hint" wx:if="{{item.hint}}">{{item.hint}}</view>
+    </view>
+  </view>
+
+  <!-- 表格 -->
+  <scroll-view wx:if="{{card.tableRows && card.tableRows.length}}" scroll-x class="ac-table-wrap">
+    <view class="ac-table">
+      <view class="ac-tr ac-th">
+        <view class="ac-td" wx:for="{{card.columns}}" wx:key="key">{{item.label}}</view>
+      </view>
+      <view class="ac-tr" wx:for="{{card.tableRows}}" wx:key="index" wx:for-item="row">
+        <view class="ac-td" wx:for="{{row}}" wx:key="index" wx:for-item="cell">{{cell}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 文字卡 -->
+  <view wx:if="{{card.text}}" class="ac-text">{{card.text}}</view>
+
+  <view wx:if="{{card.note}}" class="ac-note">{{card.note}}</view>
+</view>

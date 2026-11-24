@@ -1,0 +1,227 @@
+/* 标的详情 */
+
+.head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.head-name {
+  font-size: 40rpx;
+  font-weight: 750;
+  letter-spacing: -0.5rpx;
+}
+
+.head-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.head-right {
+  text-align: right;
+}
+
+.head-price {
+  font-size: 44rpx;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.head-pct {
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.head-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.main-num {
+  font-size: 46rpx;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.main-unit {
+  font-size: 24rpx;
+  font-weight: 500;
+  margin-left: 4rpx;
+}
+
+.main-ratio {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+  background: var(--surface-2);
+}
+
+.degraded {
+  margin-top: 16rpx;
+  font-size: 21rpx;
+  color: var(--warn, #ff9f0a);
+  background: rgba(255, 159, 10, 0.1);
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  line-height: 1.5;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 380rpx;
+}
+
+.accum {
+  display: flex;
+}
+
+.accum-item {
+  flex: 1;
+  text-align: center;
+}
+
+.accum-label {
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.accum-value {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-top: 6rpx;
+}
+
+.tier {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.tier-label {
+  width: 100rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.tier-bar {
+  flex: 1;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin: 0 16rpx;
+}
+
+.tier-bar-in {
+  height: 100%;
+  border-radius: 999rpx;
+}
+
+.bar-up {
+  background: var(--up);
+}
+
+.bar-down {
+  background: var(--down);
+}
+
+.tier-value {
+  width: 130rpx;
+  text-align: right;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.tier-ratio {
+  width: 120rpx;
+  text-align: right;
+  font-size: 22rpx;
+}
+
+/* 明细表 */
+
+.tr {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.tr:last-child {
+  border-bottom: none;
+}
+
+.tr--head {
+  padding-bottom: 10rpx;
+}
+
+.tr--head .td {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.td {
+  font-size: 23rpx;
+}
+
+.td-date {
+  width: 150rpx;
+  color: var(--text-2);
+}
+
+.td-num {
+  flex: 1;
+  text-align: right;
+}
+
+.td-mark {
+  width: 70rpx;
+  text-align: right;
+}
+
+/* 操作 */
+
+.ops {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.op {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.op:active {
+  opacity: 0.65;
+}
+
+.op--primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.foot-note {
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+  margin: 36rpx 0 10rpx;
+  opacity: 0.7;
+}

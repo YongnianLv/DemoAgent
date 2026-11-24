@@ -1,0 +1,51 @@
+# ===== 敏感与运行时 =====
+.env
+.env.local
+# data/ 下仅保留 fund_flow_seed.json（资金流降级种子，代码硬编码引用 data/fund_flow_seed.json）；
+# 其余均为运行时缓存/日志，由 Docker volume 挂载生成，不入镜像。
+data/*
+!data/fund_flow_seed.json
+logs/
+*.log
+
+# ===== 打包/构建产物（避免 COPY 进镜像导致臃肿）=====
+artifacts/
+dist/
+build/
+release/
+dist_zip/
+src_zip/
+_v210_backup/
+.cache/
+*.zip
+*.exe
+*.toc
+*.spec
+build.bat
+start.bat
+游龙Agent.bat
+_tmp_*.html
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# ===== 版本控制 =====
+.git/
+.gitignore
+
+# ===== 根目录调试 / 回测导出产物（避免 COPY 进镜像）=====
+dashboard_*.html
+resonance_*.csv
+resonance_*.json
+resonance_*.png
+backtest_*.txt
+test_*.txt
+chart_log.txt
+优化验收报告.html
+*.bak
+*.bak-*

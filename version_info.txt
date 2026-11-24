@@ -1,0 +1,32 @@
+# UTF-8
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(3, 3, 1, 0),
+    prodvers=(3, 3, 1, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404b0',
+          [
+            StringStruct('CompanyName', '游龙Agent'),
+            StringStruct('FileDescription', '游龙Agent 股票AI助手'),
+            StringStruct('FileVersion', '3.3.1'),
+            StringStruct('InternalName', 'YouLongAgent'),
+            StringStruct('OriginalFilename', 'YouLongAgent.exe'),
+            StringStruct('ProductName', '游龙Agent'),
+            StringStruct('ProductVersion', '3.3.1')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

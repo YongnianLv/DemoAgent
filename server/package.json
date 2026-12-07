@@ -1,0 +1,10 @@
+{
+  "name": "youlong-agent-cloud",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "游龙 Agent 云端演示版服务端（Node.js 20）",
+  "engines": {
+    "node": ">=20"
+  }
+}

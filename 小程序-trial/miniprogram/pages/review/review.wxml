@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="seg">
+    <view
+      class="seg-item {{style === item.key ? 'is-active' : ''}}"
+      wx:for="{{styles}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onStyle"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card mt-16">
+    <view class="loading-row">
+      <view class="loading-dot"></view>
+      <text>正在采集行情并生成总结…（约 10-40 秒）</text>
+    </view>
+    <view class="skeleton sk-line" style="width:80%;margin-top:20rpx"></view>
+    <view class="skeleton sk-line" style="width:95%"></view>
+    <view class="skeleton sk-line" style="width:70%"></view>
+    <view class="skeleton sk-line" style="width:88%"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state">
+    <view class="state-icon">⚠</view>
+    <view class="state-text">{{error}}</view>
+    <view class="state-btn" bindtap="generate">重试</view>
+  </view>
+
+  <block wx:elif="{{generated}}">
+    <view class="card article">
+      <view class="article-title">{{title}}</view>
+      <view class="article-meta">{{source}}{{updatedAt ? ' · ' + updatedAt : ''}}</view>
+
+      <view class="article-body">
+        <view class="para" wx:for="{{paragraphs}}" wx:key="index">{{item}}</view>
+      </view>
+
+      <view class="article-ops">
+        <view class="op" bindtap="onCopy">复制全文</view>
+        <view class="op" bindtap="generate">重新生成</view>
+      </view>
+    </view>
+  </block>
+</view>

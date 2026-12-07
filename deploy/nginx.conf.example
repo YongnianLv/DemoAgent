@@ -1,0 +1,68 @@
+# 游龙 Agent · Nginx 反向代理示例（HTTPS 域名部署）
+# 将 server_name 替换为你的域名，并在 certbot 中申请证书后启用 443 段。
+
+# 压缩：行情类接口返回大量 JSON，开启后体积通常下降 70%+（移动端收益最明显）
+gzip              on;
+gzip_comp_level   5;
+gzip_min_length   512;
+gzip_vary         on;
+gzip_proxied      any;
+gzip_types        text/plain text/css text/javascript application/javascript
+                  application/json application/xml image/svg+xml;
+
+server {
+    listen 80;
+    server_name your-domain.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name your-domain.com;
+
+    # 证书（certbot certonly --standalone -d your-domain.com 生成）
+    ssl_certificate     /etc/letsencrypt/live/your-domain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
+
+    # ---- 入口 HTML / Service Worker / manifest：必须不缓存 ----
+    # 这三者若被长缓存，PWA 用户会长期拿不到新版本（且与 Flask 侧
+    # no_cache_page 设置的 Cache-Control 冲突，产生重复响应头）。
+    location = /static/index.html {
+        proxy_pass http://127.0.0.1:8777;
+        proxy_set_header Host $host;
+        expires off;
+        add_header Cache-Control "no-store, max-age=0, must-revalidate" always;
+    }
+    location = /static/sw.js {
+        proxy_pass http://127.0.0.1:8777;
+        proxy_set_header Host $host;
+        expires off;
+        add_header Cache-Control "no-store, max-age=0, must-revalidate" always;
+    }
+    location = /static/manifest.json {
+        proxy_pass http://127.0.0.1:8777;
+        proxy_set_header Host $host;
+        expires off;
+        add_header Cache-Control "no-store, max-age=0, must-revalidate" always;
+    }
+
+    # ---- 其余静态资源（图标等）：长缓存 ----
+    location /static/ {
+        proxy_pass http://127.0.0.1:8777;
+        proxy_set_header Host $host;
+        expires 7d;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8777;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 180s;
+    }
+
+    # 安全头
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header X-Content-Type-Options nosniff;
+}

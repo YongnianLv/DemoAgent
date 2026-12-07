@@ -1,0 +1,94 @@
+<view class="page page--flush">
+  <!-- 搜索 -->
+  <view class="topbar">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{search}}"
+        placeholder="搜索代码或名称"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <text wx:if="{{search}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+
+    <view class="seg mt-16">
+      <view class="seg-item {{market === 'a' ? 'is-active' : ''}}" data-market="a" bindtap="onSwitchMarket">A 股 ETF</view>
+      <view class="seg-item {{market === 'us' ? 'is-active' : ''}}" data-market="us" bindtap="onSwitchMarket">美股 ETF</view>
+    </view>
+
+    <scroll-view scroll-x class="sort-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="sort-row">
+        <view
+          class="sort-chip {{sort === item.key ? 'is-active' : ''}}"
+          wx:for="{{sorts}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onSort"
+        >
+          <text>{{item.label}}</text>
+          <text wx:if="{{sort === item.key}}" class="sort-arrow">{{asc ? '↑' : '↓'}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="list-wrap">
+    <view wx:if="{{!flowReady && market === 'a'}}" class="banner">主力资金待开盘后更新（当前展示行情数据）</view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton sk-line" style="width:60%"></view>
+      <view class="skeleton sk-line" style="width:80%"></view>
+      <view class="skeleton sk-line" style="width:50%"></view>
+      <view class="skeleton sk-card" style="margin-top:20rpx"></view>
+    </block>
+
+    <view wx:elif="{{error}}" class="state">
+      <view class="state-icon">⚠</view>
+      <view class="state-text">{{error}}</view>
+      <view class="state-btn" bindtap="onPullDownRefresh">重试</view>
+    </view>
+
+    <block wx:else>
+      <view
+        class="mkt"
+        wx:for="{{list}}"
+        wx:key="code"
+        bindtap="goDetail"
+        data-code="{{item.code}}"
+        data-name="{{item.name}}"
+      >
+        <view class="mkt-main">
+          <view class="mkt-name ellipsis">{{item.name}}</view>
+          <view class="mkt-sub num">
+            {{item.code}}<text wx:if="{{item.category}}"> · {{item.category}}</text>
+          </view>
+        </view>
+
+        <view class="mkt-mid">
+          <view class="mkt-price num">{{item.priceText}}</view>
+          <view class="mkt-extra num">
+            <block wx:if="{{market === 'a'}}">换手 {{item.turnoverText}}</block>
+            <block wx:else>振幅 {{item.amplitudeText}}</block>
+          </view>
+        </view>
+
+        <view class="mkt-right">
+          <view class="mkt-pct num {{item.cls}}">{{item.pctText}}</view>
+          <view wx:if="{{market === 'a'}}" class="mkt-extra num {{item.flowCls}}">{{item.flowText}}</view>
+          <view wx:else class="mkt-extra num">量比 {{item.vrText}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{!list.length}}" class="state">
+        <view class="state-text">没有匹配的标的</view>
+      </view>
+
+      <view wx:if="{{loadingMore}}" class="load-more">加载中…</view>
+      <view wx:elif="{{market === 'a' && !hasMore && list.length}}" class="load-more">已加载全部 {{total}} 只</view>
+    </block>
+  </view>
+</view>

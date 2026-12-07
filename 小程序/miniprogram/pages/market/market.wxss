@@ -1,0 +1,127 @@
+/* 行情 */
+
+.topbar {
+  padding: 20rpx 24rpx 4rpx;
+}
+
+.search-icon {
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  opacity: 0.5;
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: var(--text-3);
+  padding: 0 6rpx;
+}
+
+.sort-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-top: 18rpx;
+}
+
+.sort-row {
+  display: inline-flex;
+  gap: 12rpx;
+  padding-bottom: 4rpx;
+}
+
+.sort-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--surface-2);
+  border: 1rpx solid var(--border);
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.sort-chip.is-active {
+  background: var(--accent-soft);
+  border-color: rgba(76, 141, 255, 0.4);
+  color: var(--accent);
+}
+
+.sort-arrow {
+  font-size: 20rpx;
+}
+
+.list-wrap {
+  padding: 16rpx 24rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.banner {
+  font-size: 22rpx;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border-radius: 14rpx;
+  padding: 12rpx 18rpx;
+  margin-bottom: 12rpx;
+}
+
+.mkt {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 20rpx;
+  margin-bottom: 12rpx;
+  border-radius: 20rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+}
+
+.mkt:active {
+  opacity: 0.65;
+}
+
+.mkt-main {
+  flex: 1.25;
+  min-width: 0;
+}
+
+.mkt-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.mkt-sub {
+  font-size: 21rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.mkt-mid {
+  flex: 0.9;
+  text-align: right;
+}
+
+.mkt-price {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.mkt-extra {
+  font-size: 21rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.mkt-right {
+  flex: 0.85;
+  text-align: right;
+}
+
+.mkt-pct {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.load-more {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+  padding: 24rpx 0;
+}

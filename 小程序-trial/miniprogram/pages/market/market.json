@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "行情",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light",
+  "onReachBottomDistance": 120,
+  "usingComponents": {}
+}

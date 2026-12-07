@@ -1,0 +1,82 @@
+# ============================================================
+# 游龙 Agent · 生产编排
+#   mysql          : 8.0，仅内网可达（不映射端口，外部无法直连）
+#   zhitou-agent   : Flask + gunicorn，端口只绑 127.0.0.1（由 cloudflared / Nginx 对外）
+#
+# 配置来源：项目根目录 .env（由 deploy/setup.sh 生成）
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: zhitou-mysql
+    restart: unless-stopped
+    # 小内存主机（2G）调优：限制缓冲池与连接数，关闭 performance_schema
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+      --innodb-buffer-pool-size=256M
+      --max-connections=50
+      --performance-schema=OFF
+      --skip-name-resolve
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?请在 .env 设置 DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-stock}
+      TZ: Asia/Shanghai
+    volumes:
+      - zhitou-mysql:/var/lib/mysql
+      # 首次启动自动执行建表脚本（fund_flow_daily 等）
+      - ./deploy/initdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - zhitou-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  zhitou-agent:
+    build: .
+    image: zhitou-agent:latest
+    container_name: zhitou-agent
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # .env 提供业务配置（LLM / 认证 / 缓存等）
+    env_file:
+      - .env
+    # 容器内网专属覆盖（优先级高于 env_file）
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8777
+      - DB_ENABLED=true
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=${DB_ROOT_PASSWORD:?请在 .env 设置 DB_ROOT_PASSWORD}
+      - DB_NAME=${DB_NAME:-stock}
+      - HTTP_NO_PROXY=true
+      - TZ=Asia/Shanghai
+    # 只绑本机，公网无法直连 8777；外网访问走 cloudflared 隧道 / 反代
+    ports:
+      - "127.0.0.1:${APP_PORT:-8777}:8777"
+    volumes:
+      - zhitou-data:/app/data
+    networks:
+      - zhitou-net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8777/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  zhitou-mysql:
+  zhitou-data:
+
+networks:
+  zhitou-net:
+    driver: bridge

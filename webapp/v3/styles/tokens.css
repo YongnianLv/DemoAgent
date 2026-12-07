@@ -1,0 +1,120 @@
+/* ==========================================================================
+ * 游龙 Agent v3 · 设计令牌（唯一配色/尺寸来源）
+ * 改皮肤只改这一个文件；组件与页面一律引用 var(--*)。
+ *
+ * 约定：A 股规范 —— 涨=红(--up)，跌=绿(--down)。
+ * 命名层级：bg(底) < surface(卡片) < raised(浮起面/输入框)
+ * ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* —— 背景与层级 —— */
+  --bg: #0a0e16;
+  --bg-grouped: #060910;      /* 分组列表的底（比卡片更深） */
+  --surface: #111827;
+  --surface-2: #161f30;
+  --raised: #1c2637;
+  --border: rgba(255, 255, 255, .07);
+  --border-strong: rgba(255, 255, 255, .12);
+  --separator: rgba(255, 255, 255, .06);
+
+  /* —— 文字 —— */
+  --text: #e8eefb;
+  --text-2: #8b98ad;
+  --text-3: #5f6b7f;
+  --text-inverse: #0a0e16;
+
+  /* —— 语义色 —— */
+  --up: #ff453a;              /* 涨 / 正向资金 */
+  --up-soft: rgba(255, 69, 58, .14);
+  --down: #30d158;            /* 跌 / 负向资金 */
+  --down-soft: rgba(48, 209, 88, .14);
+  --accent: #4c8dff;
+  --accent-soft: rgba(76, 141, 255, .16);
+  --gold: #ffd60a;
+  --gold-soft: rgba(255, 214, 10, .14);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, .14);
+  --warn: #ff9f0a;
+
+  /* —— 品牌渐变（AI 相关元素专用） —— */
+  --brand: linear-gradient(135deg, #4c8dff 0%, #a78bfa 55%, #ff6b9d 100%);
+  --brand-soft: linear-gradient(135deg, rgba(76,141,255,.16), rgba(167,139,250,.10));
+
+  /* —— 尺寸 —— */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* —— 字体 —— */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --fs-caption: 11px;
+  --fs-footnote: 12px;
+  --fs-subhead: 13px;
+  --fs-body: 15px;
+  --fs-headline: 17px;
+  --fs-title: 20px;
+  --fs-large: 28px;
+  --fs-hero: 34px;
+
+  /* —— 阴影（iOS 里靠阴影而不是边框分层） —— */
+  --shadow-card: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.34);
+  --shadow-float: 0 -8px 28px rgba(0,0,0,.42);
+
+  /* —— 结构尺寸（JS 也会读，改这里即可） —— */
+  --tabbar-h: 52px;
+  --navbar-h: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* —— 动效 —— */
+  --ease-ios: cubic-bezier(.32, .72, 0, 1);
+  --dur-fast: .18s;
+  --dur-base: .26s;
+  --dur-slow: .36s;
+}
+
+/* ==========================================================================
+ * 浅色主题（跟随系统 + 手动切换）
+ * ========================================================================== */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f2f4f8;
+  --bg-grouped: #e9edf4;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --raised: #eef2f8;
+  --border: rgba(16, 24, 40, .07);
+  --border-strong: rgba(16, 24, 40, .14);
+  --separator: rgba(16, 24, 40, .06);
+
+  --text: #121a28;
+  --text-2: #64708a;
+  --text-3: #93a0b5;
+  --text-inverse: #ffffff;
+
+  --up: #e5342b;
+  --up-soft: rgba(229, 52, 43, .10);
+  --down: #0f9d58;
+  --down-soft: rgba(15, 157, 88, .10);
+  --accent: #0a66ff;
+  --accent-soft: rgba(10, 102, 255, .10);
+
+  --shadow-card: 0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
+  --shadow-float: 0 -8px 28px rgba(16,24,40,.10);
+}

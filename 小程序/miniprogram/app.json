@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/market/market",
+    "pages/money/money",
+    "pages/monitor/monitor",
+    "pages/chat/chat",
+    "pages/detail/detail",
+    "pages/news/news",
+    "pages/review/review",
+    "pages/login/login",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0a0e16",
+    "navigationBarTitleText": "游龙 Agent",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0e16",
+    "backgroundColorTop": "#0a0e16",
+    "backgroundColorBottom": "#0a0e16",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#5f6b7f",
+    "selectedColor": "#4c8dff",
+    "backgroundColor": "#0b101a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "今日",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/market/market",
+        "text": "行情",
+        "iconPath": "assets/tabbar/market.png",
+        "selectedIconPath": "assets/tabbar/market-active.png"
+      },
+      {
+        "pagePath": "pages/money/money",
+        "text": "资金",
+        "iconPath": "assets/tabbar/money.png",
+        "selectedIconPath": "assets/tabbar/money-active.png"
+      },
+      {
+        "pagePath": "pages/monitor/monitor",
+        "text": "监控",
+        "iconPath": "assets/tabbar/monitor.png",
+        "selectedIconPath": "assets/tabbar/monitor-active.png"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "AI",
+        "iconPath": "assets/tabbar/chat.png",
+        "selectedIconPath": "assets/tabbar/chat-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

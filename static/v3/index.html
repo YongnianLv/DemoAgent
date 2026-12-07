@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark light">
+<title>游龙 Agent</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon-192.png" type="image/png">
+<meta name="theme-color" content="#0a0e16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="游龙">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon-180.png">
+
+<!-- 启动画面：iOS 不会从 manifest 生成，必须逐分辨率声明 -->
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="/static/splash/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+
+<!-- 主题早置：默认深色（PWA 状态栏 black-translucent 依赖深色），用户可手动切浅色 -->
+<script>
+try {
+  var t = localStorage.getItem('yl-theme') || 'dark';
+  if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = t === 'light' ? '#f2f4f8' : '#0a0e16';
+} catch (e) {}
+</script>
+
+<link rel="stylesheet" href="/static/v3/styles/tokens.css">
+<link rel="stylesheet" href="/static/v3/styles/base.css">
+<link rel="stylesheet" href="/static/v3/styles/components.css">
+<link rel="stylesheet" href="/static/v3/styles/views.css">
+</head>
+<body>
+
+<!-- ===== 应用骨架：tab 视图由 js/main.js 挂载 ===== -->
+<div class="app">
+  <main class="viewport" id="viewport"></main>
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<!-- 二级页面栈（push 转场） -->
+<div class="pagestack" id="pagestack"></div>
+
+<!-- Toast 容器 -->
+<div class="toast-host" id="toastHost"></div>
+
+<!-- 登录页（默认隐藏，认证开启时显示） -->
+<div class="login hidden" id="loginPage">
+  <div class="login-logo">龙</div>
+  <h1>游龙 Agent</h1>
+  <p>股票 AI 助手</p>
+  <form id="loginForm" autocomplete="on">
+    <input class="form-input" id="loginUser" type="text" placeholder="用户名" autocomplete="username" required>
+    <input class="form-input" id="loginPass" type="password" placeholder="密码" autocomplete="current-password" required>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn btn--primary btn--block" type="submit" id="loginBtn">登录</button>
+  </form>
+</div>
+
+<!-- 图标与图表全部内联/原生 SVG，不再加载 1MB 的图表库 -->
+<script type="module" src="/static/v3/js/main.js"></script>
+</body>
+</html>

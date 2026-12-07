@@ -1,0 +1,42 @@
+<view class="login">
+  <view class="brand">
+    <view class="brand-logo">游</view>
+    <view class="brand-name">游龙 Agent</view>
+    <view class="brand-desc">股票 AI 助手 · 行情 / 资金 / 信号</view>
+  </view>
+
+  <view class="form">
+    <view class="field">
+      <text class="field-label">用户名</text>
+      <input
+        class="field-input"
+        value="{{username}}"
+        placeholder="请输入用户名"
+        placeholder-class="search-ph"
+        bindinput="onUser"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input
+        class="field-input"
+        value="{{password}}"
+        password
+        placeholder="请输入密码"
+        placeholder-class="search-ph"
+        bindinput="onPass"
+        confirm-type="done"
+        bindconfirm="onSubmit"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="err">{{error}}</view>
+
+    <button class="btn btn--primary login-btn {{loading ? 'btn--off' : ''}}" bindtap="onSubmit" disabled="{{loading}}">
+      {{loading ? '登录中…' : '登 录'}}
+    </button>
+
+    <view class="login-foot" bindtap="goSettings">服务器地址设置</view>
+  </view>
+</view>

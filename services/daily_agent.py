@@ -449,6 +449,36 @@ def _generate(phase: str) -> None:
         }
         logger.info("研判生成完成（%s，%s，%.1fs，llm=%s）",
                     key, len(narrative), time.time() - started, llm_used)
+
+        # 研判账本：把「今天说了什么」落账，供事后归因（不阻塞、失败不影响主流程）
+        try:
+            from services.predictions import record_prediction
+
+            # 盘前研判有明确方向预期（外盘/昨日方向 → 今日开盘方向），用于自动归因
+            expected_direction = ""
+            if phase == "pre":
+                gidx = facts.get("global") or []
+                if gidx:
+                    ups = sum(1 for r in gidx if float(r.get("change_percent") or 0) > 0)
+                    expected_direction = "up" if ups >= len(gidx) / 2 else "down"
+                elif (facts.get("indexes") or []):
+                    chg = float(facts["indexes"][0].get("change_pct") or 0)
+                    expected_direction = "up" if chg >= 0 else "down"
+
+            record_prediction({
+                "key": f"brief:{key}",
+                "kind": "daily_brief",
+                "phase": phase,
+                "date": entry["date"],
+                "headline": headline,
+                "actions": actions,
+                "digest": narrative[:200],
+                "expected_direction": expected_direction,
+                "reference_code": "sh000001",
+                "reference_date": entry["date"],
+            })
+        except Exception as e:
+            logger.debug("研判落账失败: %s", e)
     except Exception as e:
         logger.warning("研判生成异常: %s", e)
         entry = {

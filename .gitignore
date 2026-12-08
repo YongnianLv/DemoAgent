@@ -5,7 +5,11 @@ __pycache__/
 *.pyc
 data/
 .env
+deploy/.env
+deploy/.env.qianwen.example
 logs/
+# 本地临时验证脚本
+_test_llm.py
 
 # 会话 / 运行时密钥
 data/.secret_key

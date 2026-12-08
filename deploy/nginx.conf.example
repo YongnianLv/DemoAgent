@@ -27,7 +27,7 @@ server {
     # ---- 入口 HTML / Service Worker / manifest：必须不缓存 ----
     # 这三者若被长缓存，PWA 用户会长期拿不到新版本（且与 Flask 侧
     # no_cache_page 设置的 Cache-Control 冲突，产生重复响应头）。
-    location = /static/index.html {
+    location /static/v3/ {
         proxy_pass http://127.0.0.1:8777;
         proxy_set_header Host $host;
         expires off;

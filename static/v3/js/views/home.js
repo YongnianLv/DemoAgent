@@ -641,6 +641,7 @@ function entrySection() {
     { page: 'datacenter', icon: 'datacenter', label: '数据中心' },
     { page: 'news', icon: 'news', label: '财经快讯' },
     { page: 'backtest', icon: 'backtest', label: '策略回测' },
+    { page: 'research', icon: 'layers', label: '研究闭环' },
     { page: 'settings', icon: 'settings', label: '设置' },
   ];
   return `

@@ -137,3 +137,37 @@ def api_dingtalk_test():
     from services.notify_dingtalk import self_test
     ok, msg = self_test()
     return jsonify({"success": ok, "msg": msg})
+
+
+@bp.route("/api/momentum/daily-push", methods=["POST"])
+@require_role("admin")
+def api_daily_push():
+    """手动触发每日研判/信号汇总钉钉推送（忽略当日去重）。
+
+    body: {"kind": "pre" | "post" | "signals"}，缺省 post。
+    用于验证推送链路；正常情况下由调度器自动推送。
+    """
+    from services import daily_push
+    body = request.get_json(silent=True) or {}
+    kind = (body.get("kind") or "post").strip()
+    if kind not in ("pre", "post", "signals"):
+        return jsonify({"success": False, "msg": "kind 只能是 pre / post / signals"}), 400
+    if kind == "signals":
+        ok, msg = daily_push.push_daily_signals(force=True)
+    else:
+        ok, msg = daily_push.push_phase_brief(kind, force=True)
+    return jsonify({"success": ok, "msg": msg})
+
+
+@bp.route("/api/momentum/daily-push/status")
+def api_daily_push_status():
+    """每日推送状态（今天推过哪些、钉钉是否配置）。不回传密钥。"""
+    from services import daily_push
+    from services.notify_dingtalk import available
+    state = daily_push._load_state()
+    return jsonify({
+        "success": True,
+        "enabled": daily_push.DAILY_PUSH_ENABLED,
+        "dingtalk_ready": available(),
+        "pushed": state,
+    })

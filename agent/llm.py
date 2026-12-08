@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from typing import Any
 
 from config import LLM_MAX_ATTEMPTS
@@ -35,6 +36,32 @@ _RETRY_STATUS = {403, 404, 408, 409, 425, 429, 500, 502, 503, 504}
 
 # 最近一次成功调用的模型名（排查用：判断是否发生了降级）
 _last_model: str = ""
+
+# LLM 调用埋点（内存聚合；单 worker 部署下即可，跨 worker 需落库）
+_metrics: dict[str, Any] = {
+    "calls": 0, "ok": 0, "fail": 0,
+    "total_ms": 0.0, "total_chars": 0, "last": {},
+}
+
+
+def _record(ok: bool, ms: float, chars: int, model: str) -> None:
+    _metrics["calls"] += 1
+    _metrics["ok" if ok else "fail"] += 1
+    _metrics["total_ms"] += ms
+    _metrics["total_chars"] += chars
+    _metrics["last"] = {
+        "ok": ok, "ms": round(ms, 1), "chars": chars,
+        "model": model, "at": time.strftime("%H:%M:%S"),
+    }
+
+
+def llm_metrics() -> dict[str, Any]:
+    """返回 LLM 调用埋点快照（供日志/自检，不含任何密钥）。"""
+    avg_ms = (_metrics["total_ms"] / _metrics["calls"]) if _metrics["calls"] else 0.0
+    return {
+        **_metrics,
+        "avg_ms": round(avg_ms, 1),
+    }
 
 
 def llm_available() -> bool:
@@ -101,6 +128,7 @@ def chat(
     url = str(cfg["base_url"]).rstrip("/") + "/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     primary = str(cfg.get("model") or "")
+    started = time.time()
 
     for model in _model_chain(cfg):
         payload = {
@@ -132,11 +160,13 @@ def chat(
         content = (data.get("choices") or [{}])[0].get("message", {}).get("content")
         if content and content.strip():
             _note_used(model, primary)
+            _record(True, (time.time() - started) * 1000, len(content), model)
             return content
         # 200 但正文为空：多见于「思考型模型 + max_tokens 太小」（token 全花在 reasoning）
         logger.warning("LLM 返回空正文 model=%s finish=%s，尝试下一个",
                        model, (data.get("choices") or [{}])[0].get("finish_reason"))
 
+    _record(False, (time.time() - started) * 1000, 0, primary)
     return None
 
 
@@ -209,8 +239,11 @@ def stream_completion(
         base_payload["tool_choice"] = tool_choice
 
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    started = time.time()
+    chars = 0
     resp, _model = _open_stream(cfg, base_payload, headers, timeout)
     if resp is None:
+        _record(False, (time.time() - started) * 1000, 0, "")
         yield ("done", "error")
         return
 
@@ -238,6 +271,7 @@ def stream_completion(
 
             content = delta.get("content")
             if content:
+                chars += len(content)
                 yield ("delta", content)
 
             for tc in (delta.get("tool_calls") or []):
@@ -256,9 +290,11 @@ def stream_completion(
 
         if acc:
             yield ("tool_calls", [acc[k] for k in sorted(acc)])
+        _record(True, (time.time() - started) * 1000, chars, _model)
         yield ("done", finish)
 
     except Exception as e:
+        _record(False, (time.time() - started) * 1000, chars, _model)
         logger.warning("LLM 流式调用异常: %s", e)
         yield ("done", "error")
 

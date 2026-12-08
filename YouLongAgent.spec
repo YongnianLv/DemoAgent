@@ -12,9 +12,11 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     excludes=[
-        # 本环境装有 numpy/pandas/scipy/torch 等重型库（项目代码均未引用），
-        # 显式排除，避免被打进 exe 导致体积膨胀（330MB -> ~15MB）
-        'numpy', 'pandas', 'scipy', 'torch', 'torchvision',
+        # scipy/torch 等重型库项目代码未引用，显式排除以控制 exe 体积。
+        # numpy/pandas 已被 ETF 动量轮动模块（data_sources/momentum、
+        # services/momentum_*）引用，不能排除，否则打包版动量功能会
+        # ModuleNotFoundError。
+        'scipy', 'torch', 'torchvision',
         'matplotlib', 'PIL', 'IPython', 'jupyter', 'notebook',
         'wandb', 'tqdm', 'fsspec', 's3fs', 'h5py', 'numba',
         'sklearn', 'statsmodels', 'sympy', 'lxml', 'playwright',

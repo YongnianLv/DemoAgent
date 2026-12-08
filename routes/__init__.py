@@ -20,7 +20,8 @@ from flask import Flask
 
 def register_blueprints(app: Flask) -> None:
     """把所有域 Blueprint 注册到应用（路由路径不含前缀，与原实现保持一致）。"""
-    from routes import agent, auth, market, monitor, settings, stats, strategy
+    from routes import agent, auth, market, monitor, momentum, research, settings, stats, strategy
 
-    for bp in (auth.bp, settings.bp, market.bp, monitor.bp, stats.bp, strategy.bp, agent.bp):
+    for bp in (auth.bp, settings.bp, market.bp, monitor.bp, stats.bp,
+               strategy.bp, agent.bp, momentum.bp, research.bp):
         app.register_blueprint(bp)

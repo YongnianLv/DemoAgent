@@ -10,7 +10,7 @@
 | 🖥️ **Windows 桌面软件** | `release/YouLongAgent.exe` | 双击即用，自动开浏览器，独立产品 |
 | 📱 **PWA（可安装 App）** | 网站 + 浏览器"添加到主屏幕" | HTTPS 部署后手机/桌面可安装 |
 | 🌐 **云网站（Docker）** | `docker compose up -d` | 一键部署公网访问，详见 `deploy/DEPLOY.md` |
-| 📲 **小程序/原生 App** | 基于 `/api/*` 二次开发 | 详见部署指南 |
+| 📲 **小程序/原生 App** | 基于 `/api/*` 自行二次开发 | 仓库内不再内置小程序代码 |
 
 > 分发包：`游龙Agent-桌面版.exe.zip`（免安装软件）/ `游龙Agent-股票AI助手-源码包.zip`（全部源码+部署文件）
 
@@ -84,6 +84,9 @@ pause
 | `/api/config` | GET | 前端配置（LLM 状态、交易时段、认证状态） |
 | `/api/auth/login` / `/api/auth/logout` | POST | 登录 / 登出 `{username, password}` |
 | `/api/auth/me` | GET | 当前登录状态 |
+| `/api/quality` | GET | 数据质量门禁报告（K线缺口/异常值/滞后 + 数据源健康度） |
+| `/api/attribution/signals` | GET/POST | 信号归因报告（前向收益/胜率/基准超额/条件贡献）/ 手动重算 |
+| `/api/portfolio/target` | GET/POST | 组合目标持仓（波动率目标/相关性约束/回撤熔断）预览 / 确认 |
 
 ## 数据源
 
@@ -103,34 +106,45 @@ pause
 
 ```
 stock-agent/
-├── app.py                  # Flask 主应用（API 路由）
-├── config.py               # 统一配置（.env 加载 + 内置 ETF 清单 + 全球指数配置）
-├── data_sources/
-│   ├── http.py             # 统一 HTTP 客户端（重试/超时/代理策略/线程局部 Session）
-│   ├── global_indexes.py   # 全球指数（新浪外盘 + 东财 KOSPI）
-│   ├── etf.py              # ETF 榜单 + 行情合并（磁盘缓存兜底）
-│   ├── quotes.py           # 腾讯实时行情（含委比计算）
-│   ├── hot_money.py        # 东财主力资金榜
-│   ├── kline.py            # 新浪 K 线 + MA 做多 + 5分钟放量信号
-│   ├── resonance.py        # 日线情绪-形态-趋势共振信号（净占比+穿头破脚+量能+20日线）
-│   ├── news.py             # 财联社/华尔街见闻
-│   ├── data_center.py      # 同花顺数据中心（HTML 表格聚合）
-│   └── wencai.py           # 问财选股（可选，带硬超时）
-├── services/
-│   ├── symbols.py          # 股票代码工具
-│   ├── watchlist.py        # 监控池评分（并行采集）
-│   ├── journal.py          # 信号日志（JSON 持久化）
-│   ├── auth.py             # 登录鉴权与角色权限（session）
-│   └── market_review.py    # 每日行情总结（专业简练风格生成）
-├── agent/
-│   ├── llm.py              # LLM 客户端（OpenAI 兼容）
-│   ├── tools.py            # Agent 工具集（意图→工具注册表）
-│   └── brain.py            # Agent 大脑（意图识别+调度+回答）
-├── backtest_resonance.py   # 共振策略回测脚本（10万本金复利，含止损/情绪转弱卖出）
-├── static/index.html       # 前端 SPA（深色/亮色主题 + 登录页）
-├── static/qr-access.html   # 手机扫码访问引导页
-└── data/                   # 运行时数据（信号日志、监控池、ETF榜缓存）
+├── app.py                  # Flask 主应用（应用外壳 + 中间件 + 静态页）
+├── worker.py               # 独立扫描 Worker 进程（SCHEDULER_IN_WEB=false 时使用）
+├── config.py               # 统一配置（.env 加载 + ETF 清单 + 全球指数配置）
+├── routes/                 # API 路由（按域拆 Blueprint）
+├── data_sources/           # 数据采集（东财/腾讯/新浪/同花顺/财联社等）
+├── services/               # 业务（监控池/信号/回测/动量/质量门禁/归因/组合/验证）
+├── agent/                  # AI 大脑（LLM + 工具注册表 + 多轮编排）
+├── static/v3/              # 唯一前端（iOS PWA 优先，ES Modules，无构建步骤）
+├── static/                 # PWA 外壳（sw.js / manifest / 图标 / splash / 离线页）
+├── assets/                 # 同花顺 hexin-v 签名 bundle（Node 运行）
+├── tests_agent.py          # Agent 编排自测（mock LLM）
+├── tests_imports.py        # 全模块导入冒烟测试
+├── tests_research.py       # 研究闭环自测（质量门禁/归因/组合层）
+├── tests_walkforward.py    # Walk-Forward/敏感性自测（合成数据离线）
+└── data/                   # 运行时数据（信号日志、监控池、缓存）
 ```
+
+## 部署形态：单进程 vs Web+Worker 分离
+
+```bash
+# 单进程（默认，个人/本机）：web 自带扫描调度
+SCHEDULER_IN_WEB=true python app.py
+
+# Web + Worker 分离（多用户/公网）：web 专注 HTTP，扫描/同步独立进程
+SCHEDULER_IN_WEB=false gunicorn --workers 1 --threads 32 --bind 0.0.0.0:8777 app:app
+python worker.py                        # 另一终端；docker compose 已内置 zhitou-worker 服务
+```
+
+两进程可并存（调度器跨进程文件锁保证只有一个真正扫描）；worker 不监听端口、不加载路由。
+
+## 研究闭环（数据 → 因子 → 组合 → 归因 → 验证）
+
+| 能力 | 入口 | 说明 |
+|------|------|------|
+| 数据质量门禁 | 首页 → 研究闭环 → 数据质量 | K线缺口/异常值/滞后检测 + 数据源健康度；缺口数据回测拒绝、断连源调度跳过 |
+| 信号归因 | 同上 → 信号归因 | B 信号 1/5/20 日前向收益（次日开盘入场）、胜率、基准超额、共振条件贡献 |
+| 组合目标 | 同上 → 组合目标 | 波动率目标缩仓、相关性降权、单票上限、回撤熔断 → 目标持仓 |
+| Walk-Forward | 同上 → 过拟合检验 | 滚动训练窗网格选参 → 样本外验证；拼接 OOS 净值 = 可信期望 |
+| 参数敏感性 | 同上 → 过拟合检验 | 双参数网格热力图 + 邻域衰减率（衰减高 = 过拟合实锤） |
 
 ## 风险提示
 

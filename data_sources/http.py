@@ -84,15 +84,18 @@ def get(
     max_retries = HTTP_RETRIES if retries is None else retries
 
     last_err: Exception | None = None
+    _t0 = time.time()
     for attempt in range(max_retries + 1):
         try:
             resp = get_session().get(url, params=params, **kwargs)
             if resp.status_code == 200:
+                _record_health(source, True, time.time() - _t0)
                 return HttpResult(ok=True, status=200, text=resp.text, content=resp.content)
             if resp.status_code in RETRYABLE_STATUS and attempt < max_retries:
                 _backoff(attempt)
                 continue
             logger.warning("[%s] HTTP %s: %s", source, resp.status_code, url[:120])
+            _record_health(source, False, time.time() - _t0)
             return HttpResult(ok=False, status=resp.status_code, text=resp.text)
         except requests.RequestException as e:
             last_err = e
@@ -100,7 +103,17 @@ def get(
                 _backoff(attempt)
             else:
                 logger.warning("[%s] 请求失败 %s: %s", source, url[:120], e)
+    _record_health(source, False, time.time() - _t0)
     return HttpResult(ok=False, text=str(last_err or "unknown"))
+
+
+def _record_health(source: str, ok: bool, latency: float) -> None:
+    """源健康度埋点（质量门禁用；埋点自身异常绝不影响请求主流程）。"""
+    try:
+        from services.quality import record_request
+        record_request(source, ok, latency)
+    except Exception:  # noqa: BLE001 - 埋点失败静默
+        pass
 
 
 def get_json(

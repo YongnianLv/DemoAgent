@@ -140,7 +140,7 @@ self.addEventListener("fetch", (event) => {
         .catch(() =>
           caches.match(req).then(
             (cached) =>
-              cached || caches.match("/") || caches.match("/static/index.html") || caches.match(OFFLINE_URL) || Response.error()
+              cached || caches.match("/") || caches.match(OFFLINE_URL) || Response.error()
           )
         )
     );
@@ -176,7 +176,7 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() =>
         caches.match(req).then(
-          (cached) => cached || caches.match("/static/index.html") || caches.match(OFFLINE_URL)
+          (cached) => cached || caches.match(OFFLINE_URL)
         )
       )
   );

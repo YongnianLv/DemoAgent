@@ -1,8 +1,0 @@
-{
-  "description": "项目私有配置（仅本机生效，可覆盖 project.config.json）",
-  "projectname": "游龙Agent",
-  "setting": {
-    "urlCheck": false,
-    "compileHotReLoad": true
-  }
-}

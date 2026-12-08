@@ -94,6 +94,12 @@ HOT_TOP_N = int(os.getenv("HOT_TOP_N", "20"))                   # 热门资金�
 SIGNAL_JOURNAL_FILE = DATA_DIR / "signals_journal.json"
 MONITOR_POOL_FILE = DATA_DIR / "monitor_pool.json"
 WATCHLIST_MAX_STOCKS = int(os.getenv("WATCHLIST_MAX_STOCKS", "30"))
+# 扫描调度器是否随 web 进程启动。
+# true（默认）= 单进程模式，启动即扫描，个人/本机部署最简。
+# false = 独立 worker 模式：web 进程不跑扫描，由 `python worker.py`（或 compose
+# 里的 zhitou-worker 服务）单独承载，避免扫描线程与请求线程互相拖垮。
+# 两种模式可并存（跨进程文件锁保证只有一个进程真正扫描）。
+SCHEDULER_IN_WEB = os.getenv("SCHEDULER_IN_WEB", "true").lower() in ("1", "true", "yes", "on")
 
 # ---------- 本地 MySQL（持久化：设置/信号日志/监控池/资金流缓存） ----------
 DB_ENABLED = os.getenv("DB_ENABLED", "true").lower() in ("1", "true", "yes", "on")
@@ -102,6 +108,20 @@ DB_PORT = int(os.getenv("DB_PORT", "3308"))
 DB_USER = os.getenv("DB_USER", "root")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "root")
 DB_NAME = os.getenv("DB_NAME", "stock")
+
+# ---------- 钉钉推送（统一消息出口，加签安全模式） ----------
+# 机器人创建：群设置 → 智能群助手 → 自定义机器人（安全设置选「加签」）
+DINGTALK_ENABLED = os.getenv("DINGTALK_ENABLED", "true").lower() in ("1", "true", "yes", "on")
+DINGTALK_WEBHOOK = os.getenv("DINGTALK_WEBHOOK", "")
+DINGTALK_SECRET = os.getenv("DINGTALK_SECRET", "")
+
+# ---------- 动量轮动（三策略 ETF 轮动） ----------
+# 每交易日 15:30 后自动增量同步日线
+MOMENTUM_AUTO_SYNC = os.getenv("MOMENTUM_AUTO_SYNC", "true").lower() in ("1", "true", "yes", "on")
+# 信号变化时推送钉钉（false=只入库看页面）
+MOMENTUM_PUSH_ENABLED = os.getenv("MOMENTUM_PUSH_ENABLED", "true").lower() in ("1", "true", "yes", "on")
+# 每日研判 / 行情总结也走钉钉推送（见 services/daily_push.py）
+DAILY_PUSH_ENABLED = os.getenv("DAILY_PUSH_ENABLED", "true").lower() in ("1", "true", "yes", "on")
 
 # ---------- 问财（可选，需 Cookie） ----------
 WENCAI_ENABLED = os.getenv("WENCAI_ENABLED", "false").lower() in ("1", "true", "yes", "on")

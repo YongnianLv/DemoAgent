@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 BASE = Path(__file__).resolve().parent / "static"
 SPLASH_DIR = BASE / "splash"
 
-# 主题色（与 static/index.html 的 :root --bg 保持一致）
+# 主题色（与 static/v3/styles/tokens.css 的 --bg 深色主题保持一致）
 BG_TOP = (11, 14, 24)
 BG_BOTTOM = (30, 22, 45)
 FLAT_BG = (11, 14, 24)          # 与 manifest theme_color / background_color 一致

@@ -2,13 +2,13 @@
 """
 股票 AI Agent 网站 — Flask 应用外壳。
 
-v3.0 起前端换成 iOS PWA 优先的重构版（static/v3/），旧版保留在 /legacy。
+v3.0 起前端为 iOS PWA 优先的重构版（static/v3/），为唯一前端。
 
 本文件只保留「应用级」职责：
   1. 运行环境与路径准备（含 PyInstaller 打包兼容）
   2. 应用初始化：JSON 序列化、CORS、响应压缩
   3. 全局中间件：登录校验（before_request）、缓存控制（after_request）
-  4. 静态页与基础接口：/、/legacy、/sw.js、/static/manifest.json、/favicon.ico、/api/health、/api/config
+  4. 静态页与基础接口：/、/sw.js、/static/manifest.json、/favicon.ico、/api/health、/api/config
   5. 注册各域 Blueprint（见 routes/）与启动后台调度器
 
 业务接口按域拆分在 routes/ 下：
@@ -174,18 +174,8 @@ def _sw_build_id() -> str:
 
 @app.route("/")
 def index():
-    """v3 前端（iOS PWA 优先，static/v3/）。
-
-    旧版单页仍保留在 /legacy，用于出问题时的快速回退；
-    两套 UI 共用同一批 /api/* 接口，切回旧版不影响数据。
-    """
+    """v3 前端（iOS PWA 优先，static/v3/，唯一前端）。"""
     return send_from_directory(str(STATIC_DIR / "v3"), "index.html")
-
-
-@app.route("/legacy")
-def legacy_index():
-    """旧版前端（v2.0.x），保留一个版本周期后删除。"""
-    return send_from_directory(app.static_folder, "index.html")
 
 
 @app.route("/sw.js")
@@ -236,13 +226,13 @@ def favicon():
 def no_cache_page(response):
     """首页与关键静态资源禁用缓存，确保 PWA/浏览器刷新即拿到最新版本。
 
-    前端脚本已按域拆到 /static/app/*.js（见 routes/ 对应的前端模块划分），
-    这里一并禁用其 HTTP 缓存：SW 本身是「网络优先」策略，配合 no-store 可避免
-    旧 JS 与旧 index.html 混用导致的接口错配。
+    前端为 static/v3/（ES Modules + 设计令牌），这里对其禁用 HTTP 缓存：
+    SW 本身是「网络优先」策略，配合 no-store 可避免旧 JS 与旧 HTML 混用导致
+    的接口错配。
     """
     p = request.path
-    if p in ("/", "/legacy", "/static/index.html", "/static/sw.js", "/static/manifest.json") \
-            or p.startswith("/static/app/") or p.startswith("/static/v3/"):
+    if p in ("/", "/static/sw.js", "/static/manifest.json") \
+            or p.startswith("/static/v3/"):
         response.headers["Cache-Control"] = "no-store, max-age=0, must-revalidate"
     return response
 
@@ -282,7 +272,14 @@ def _bootstrap_background_services() -> None:
     必须放在模块导入期而不是 `__main__`：Docker 用 `gunicorn app:app` 启动，
     `__main__` 分支根本不会执行，旧写法导致容器里自动扫描从未生效。
     scheduler 内部有跨进程文件锁 + 进程内单例，多 worker / 调试重载下不会重复扫描。
+
+    SCHEDULER_IN_WEB=false 时不在 web 进程启动：扫描由独立 worker.py
+    （或 compose 的 zhitou-worker 服务）承载，见 worker.py 文档。
     """
+    from config import SCHEDULER_IN_WEB
+    if not SCHEDULER_IN_WEB:
+        logger.info("SCHEDULER_IN_WEB=false：web 进程不启动调度器（由独立 worker 承载）")
+        return
     try:
         from services.scheduler import start_scheduler
         start_scheduler()

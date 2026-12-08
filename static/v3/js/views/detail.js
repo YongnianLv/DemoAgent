@@ -14,11 +14,8 @@ import { openPage, switchTab } from '../core/router.js';
 import { toast, confirmDialog } from '../core/ui.js';
 import { store } from '../core/store.js';
 
-/** 「万」字段 → 亿（实时行单位是元，历史行是万，按数量级判一次） */
-const wanToYi = (v) => {
-  const x = Number(v || 0);
-  return Math.abs(x) > 1e6 ? x / 1e8 : x / 1e4;
-};
+/** 「万」字段 → 亿（后端 *_net_wan 已统一为万元） */
+const wanToYi = (v) => Number(v || 0) / 1e4;
 
 /**
  * 打开标的详情。

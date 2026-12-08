@@ -125,39 +125,56 @@ PANEL_TTL = 300  # 秒
 
 
 def load_panel_from_db() -> tuple[dict[str, pd.DataFrame], pd.Series] | None:
-    """从 MySQL 读全部池标的日线，组装 {name: DataFrame} 面板 + 沪深300 指数序列。
+    """组装 {name: DataFrame} 面板 + 沪深300 指数序列。
 
-    带 5 分钟进程内缓存：信号/回测/页面共用一份，避免每次请求全表扫。
-    返回深拷贝：调用方（DataPanel/Precomputed）会就地排序与修改，
-    共享引用会把缓存对象改乱（后续请求 .at 定位错乱）。
+    优先读 DuckDB 本地仓库（可复现），仓库数据不足时回退 MySQL（原有逻辑）。
+    带 5 分钟进程内缓存，返回深拷贝避免被调用方就地修改污染。
     """
     now = time.time()
     with _panel_lock:
         if _panel_cache["data"] is not None and now - _panel_cache["at"] < PANEL_TTL:
             prices, idx = _panel_cache["data"]
             return ({n: df.copy() for n, df in prices.items()}, idx.copy())
+
+    def _assemble(read_prices):
+        prices: dict[str, pd.DataFrame] = {}
+        for name in ALL_POOL_NAMES + ["沪深300指数"]:
+            code = _code_of(name)
+            if not code:
+                continue
+            df = read_prices(code)
+            if df is not None and len(df) > 0:
+                prices[name] = df
+        if len(prices) < 5:
+            return None
+        idx_df = prices.pop("沪深300指数", None)
+        return prices, (idx_df["close"] if idx_df is not None else pd.Series(dtype=float))
+
+    # 1) DuckDB 仓库优先
+    try:
+        from services.warehouse import get_momentum_prices
+        result = _assemble(get_momentum_prices)
+        if result is not None:
+            with _panel_lock:
+                _panel_cache["data"] = result
+                _panel_cache["at"] = now
+            return ({n: df.copy() for n, df in result[0].items()}, result[1].copy())
+    except Exception as e:
+        logger.warning("DuckDB 仓库读取失败，回退 MySQL: %s", e)
+
+    # 2) MySQL 回退
     try:
         from services.momentum_db import load_prices
     except Exception as e:
         logger.warning("momentum_db 不可用: %s", e)
         return None
-    prices: dict[str, pd.DataFrame] = {}
-    for name in ALL_POOL_NAMES + ["沪深300指数"]:
-        code = _code_of(name)
-        if not code:
-            continue
-        df = load_prices(code)
-        if df is not None and len(df) > 0:
-            prices[name] = df
-    if len(prices) < 5:
-        logger.warning("momentum 面板数据不足: %s 只标的", len(prices))
+    result = _assemble(load_prices)
+    if result is None:
         return None
-    idx_df = prices.pop("沪深300指数", None)
-    result = (prices, (idx_df["close"] if idx_df is not None else pd.Series(dtype=float)))
     with _panel_lock:
         _panel_cache["data"] = result
         _panel_cache["at"] = now
-    return ({n: df.copy() for n, df in prices.items()}, result[1].copy())
+    return ({n: df.copy() for n, df in result[0].items()}, result[1].copy())
 
 
 def invalidate_panel_cache() -> None:

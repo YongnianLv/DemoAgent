@@ -56,6 +56,15 @@ def _scan_and_log(sig_type: str) -> int:
     if not _lock.acquire(blocking=False):
         return 0
     try:
+        # 数据源健康度门禁：sina_kline 近期失败率过高时跳过本轮自动扫描，
+        # 避免拿着断连数据算出假信号，也避免继续打爆数据源
+        try:
+            from services.quality import source_is_available
+            if not source_is_available("sina_kline"):
+                logger.info("自动扫描[%s]跳过：sina_kline 数据源不健康", sig_type)
+                return 0
+        except Exception as e:
+            logger.debug("健康度检查失败（继续扫描）: %s", e)
         codes, name_map = _codes_from_pool()
         if not codes:
             logger.info("自动扫描跳过：监控池为空")
@@ -112,6 +121,21 @@ def _worker() -> None:
                 except Exception as e:
                     logger.debug("时段研判 tick 失败: %s", e)
 
+                # 每日研判生成完成后顺带钉钉推送（盘前/盘后各一次）
+                try:
+                    from services.daily_push import tick as push_tick
+                    push_tick()
+                except Exception as e:
+                    logger.debug("每日推送 tick 失败: %s", e)
+
+            # 动量轮动：交易日 15:30 后增量同步日线 + 15:45 后生成信号/推送
+            # （与监控扫描同一循环同一节律，不加新线程；momentum 内部有防并发锁）
+            try:
+                from services.momentum_service import tick as momentum_tick
+                momentum_tick()
+            except Exception as e:
+                logger.debug("momentum tick 失败: %s", e)
+
             # 策略配置几乎不变：30 秒刷新一次即可（旧实现每 5 秒读一次设置，
             # 每次都走到 MySQL；配合设置层缓存后进一步降为 30 秒一次）
             if now >= mon_refresh_at:
@@ -134,6 +158,14 @@ def _worker() -> None:
                 if now_dt.weekday() < 5 and today != last_resonance and (after_close or morning_catchup):
                     _scan_and_log("resonance_daily")
                     last_resonance = today
+                    # 共振扫描完成后跑一轮信号归因（收盘数据已齐；失败不影响扫描）
+                    try:
+                        from services import signal_attribution
+                        res = signal_attribution.tick()
+                        if res.get("evaluated"):
+                            logger.info("信号归因新增 %d 条", res["evaluated"])
+                    except Exception as e:
+                        logger.debug("信号归因 tick 失败: %s", e)
                 if is_trading_session():
                     kline_interval = int(mon.get("kline_scan_interval") or 30)
                     volume_interval = int(mon.get("volume_scan_interval") or 5)

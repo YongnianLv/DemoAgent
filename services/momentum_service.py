@@ -50,7 +50,10 @@ _lock = threading.Lock()
 
 
 def sync_universe(full: bool = False) -> dict:
-    """同步全部标的日线。full=True 全量（首装）。返回逐标的行数。"""
+    """同步全部标的日线。full=True 全量（首装）。返回逐标的行数。
+
+    同时写入 MySQL（原链路）与 DuckDB 本地仓库（可复现回测链路）。
+    """
     invalidate_panel_cache()
     results = {}
     for a in UNIVERSE:
@@ -60,6 +63,15 @@ def sync_universe(full: bool = False) -> dict:
             results[a["name"]] = n
             if n == -1:
                 logger.warning("momentum 同步 %s 入库失败（DB 不可用）", a["name"])
+            if df is not None and len(df):
+                try:
+                    from services.warehouse import upsert_klines
+                    rows = [{"date": str(r["date"].date()), "open": r["open"],
+                             "high": r["high"], "low": r["low"], "close": r["close"],
+                             "volume": r["volume"]} for _, r in df.iterrows()]
+                    upsert_klines(a["code"], rows, "tencent_fq")
+                except Exception as e:
+                    logger.warning("momentum 同步 %s 写 DuckDB 失败: %s", a["name"], e)
         except Exception as e:
             results[a["name"]] = f"ERR: {e}"
             logger.warning("momentum 同步 %s 失败: %s", a["name"], e)

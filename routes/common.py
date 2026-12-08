@@ -39,3 +39,11 @@ def safe_float(v, default: float = 0.0) -> float:
         return float(v)
     except (TypeError, ValueError):
         return default
+
+
+def arg_str_or_default(name: str, default: str = "") -> str:
+    """安全读取字符串查询参数：空/缺省回退默认值。"""
+    raw = request.args.get(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    return str(raw).strip()

@@ -470,6 +470,25 @@ def _refresh() -> None:
             updated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
             session=session, session_label=SESSION_LABELS.get(session, ""),
         )
+
+        # 研判账本：机会榜当日快照（按日期幂等覆盖，不阻塞、失败不影响扫描）
+        try:
+            from services.predictions import record_prediction
+            record_prediction({
+                "key": f"opp:{datetime.now():%Y-%m-%d}",
+                "kind": "opportunities",
+                "phase": session,
+                "date": datetime.now().strftime("%Y-%m-%d"),
+                "headline": (
+                    f"机会榜 {len(items)} 条：B {len(groups['bs_buy'])} / K线 "
+                    f"{len(groups['kline'])} / 放量 {len(groups['volume'])} / S {len(groups['bs_sell'])}"
+                ),
+                "actions": [f"{r.get('name')}·{r.get('kind')}" for r in items[:5]],
+                "digest": movers.get("flow_text", ""),
+            })
+        except Exception as e:
+            logger.debug("机会榜落账失败: %s", e)
+
         logger.info("机会扫描完成：%d 只 → %d 条信号（B %d / K线 %d / 放量 %d / S %d），耗时 %.1fs",
                     len(codes), len(items), len(groups["bs_buy"]), len(groups["kline"]),
                     len(groups["volume"]), len(groups["bs_sell"]), time.time() - started)
